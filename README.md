@@ -1,6 +1,6 @@
 <p align="center"><img src="site/icon.svg" width="128" alt="Pixel-Winkekatze mit Play-Knopf"></p>
 <h1 align="center">Chaosglotze</h1>
-<p align="center">Inoffizielle Android-TV-App für Vorträge, Livestreams und ReLive von <a href="https://media.ccc.de">media.ccc.de</a>.</p>
+<p align="center">Inoffizielle Android-TV-App für Vorträge, Livestreams und ReLive von <a href="https://media.ccc.de">media.ccc.de</a>.<br><a href="https://chaosglotze.wi7.net">chaosglotze.wi7.net</a></p>
 
 ![Startseite mit Livestreams vom 40C3](site/img/start.webp)
 
