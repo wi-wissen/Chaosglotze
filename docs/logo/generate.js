@@ -197,7 +197,7 @@ const vector = (id, dp, vp, g) => {
   const check = process.argv[2] === '--check' && process.argv[3];
   if (check) await shot(masks, 1312, 432, path.join(check, 'masks.png'));
   for (const id of Object.keys(ART)) {
-    await shot(at(id, 192, 32, 84) + `<div id="t" style="position:absolute;left:250px;top:0;line-height:352px;letter-spacing:-.01em;white-space:nowrap;font-size:64px">Chaos<span style="color:${ART[id].accent}">glotze</span></div>`,
+    await shot(at(id, 192, 32, 84) + `<div id="t" style="position:absolute;left:250px;top:0;line-height:352px;letter-spacing:-.01em;white-space:nowrap;font-size:60px">Chaos<span style="color:${ART[id].accent}">glotze</span></div>`,
       640, 360, path.join(OUT, 'android', id, 'banner.png'));
     console.log(id, 'banner text right edge', await page.evaluate(() => document.getElementById('t').getBoundingClientRect().right));
   }
