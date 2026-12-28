@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chaosglotze: media.ccc.de auf Android TV</title>
+<meta name="description" content="Inoffizielle Android-TV-App für Vorträge, Livestreams und ReLive von media.ccc.de.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Bricolage;src:url(fonts/bricolage_grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f4,#0d0f14);--fg:light-dark(#12161b,#eef2f4);--mu:light-dark(#4d5863,#9aa5b1);--ac:light-dark(#087a50,#4de8a5);--ln:light-dark(#cfd8d3,#2a303b)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 Figtree,system-ui,sans-serif}
+main,footer{width:min(1080px,100% - 40px);margin:auto}
+header{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,5vw,56px);align-items:center;padding:clamp(40px,9vw,104px) 0 clamp(32px,6vw,64px)}
+header img{width:clamp(96px,24vw,240px);display:block}
+h1,h2{font-family:Bricolage,Figtree,sans-serif;line-height:1.02;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(2.1rem,8.5vw,5.4rem);font-weight:800}
+header p{font-size:clamp(1.05rem,2.6vw,1.4rem);line-height:1.4;margin:14px 0 0;max-width:32ch;color:var(--mu)}
+a{color:var(--ac);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.st{border-left:12px solid var(--ac);padding:2px 0 2px 18px;margin:0 0 48px;max-width:60ch}
+figure{margin:0 0 56px}figure img{width:100%;height:auto;display:block;border-radius:10px;background:#0d0f14}
+figcaption{margin-top:14px;max-width:62ch;color:var(--mu)}figcaption h2{font-size:1.5rem;font-weight:700;color:var(--fg);margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 32px}
+footer{border-top:1px solid var(--ln);padding:24px 0 48px;color:var(--mu);font-size:16px}footer p{margin:0 0 8px;max-width:70ch}
+</style></head><body>
+<main>
+<header><img src="icon.svg" width="240" height="240" alt="Weiße Pixel-Winkekatze mit grünem Play-Knopf in der Pfote"><div><h1>Chaosglotze</h1><p>Vorträge, Livestreams und ReLive von media.ccc.de auf Android TV.</p></div></header>
+<p class="st">Die App ist in Arbeit und lässt sich noch nicht herunterladen. Die Bilder zeigen den Entwurf. Den Stand siehst du <a href="https://github.com/wi-wissen/chaosglotze">auf GitHub</a>.</p>
+<figure><img src="img/start.webp" width="1600" height="902" alt="Startseite mit laufenden Livestreams vom 40C3 und einer Reihe gerade gelaufener Vorträge"><figcaption><h2>Sofort sehen, was gerade läuft</h2>Alle Säle live. Was du verpasst hast, steht als ReLive direkt darunter, noch bevor es fertig geschnitten ist.</figcaption></figure>
+<div class="two">
+<figure><img loading="lazy" src="img/player.webp" width="1600" height="902" alt="Player mit farbigem Zeitstrahl und Vorschaubild beim Spulen"><figcaption><h2>Zur richtigen Folie spulen</h2>Der Zeitstrahl zeigt, wo sich das Bild ändert. Beim Spulen siehst du eine Vorschau.</figcaption></figure>
+<figure><img loading="lazy" src="img/kongress.webp" width="1600" height="902" alt="Vorträge des 40C3 mit Filtern für Thema, Tag und Saal"><figcaption><h2>Nach Themen stöbern</h2>Vorträge nach Thema, Tag und Saal filtern, beim aktuellen Congress und bei früheren.</figcaption></figure>
+</div>
+</main>
+<footer><p>Inoffizielles Projekt, nicht mit dem Chaos Computer Club oder dem VOC verbunden.</p><p>Vortragsbilder in den Screenshots: <a href="https://media.ccc.de/c/40c3">media.ccc.de</a>, 40C3, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Quelltext unter MIT-Lizenz.</p></footer>
+</body></html>

@@ -1,8 +1,16 @@
-# Chaosglotze
+<p align="center"><img src="site/icon.svg" width="128" alt="Pixel-Winkekatze mit Play-Knopf"></p>
+<h1 align="center">Chaosglotze</h1>
+<p align="center">Inoffizielle Android-TV-App für Vorträge, Livestreams und ReLive von <a href="https://media.ccc.de">media.ccc.de</a>.</p>
 
-Inoffizielle Android-TV-App für Vorträge, Livestreams und ReLive von [media.ccc.de](https://media.ccc.de).
+![Startseite mit Livestreams vom 40C3](site/img/start.webp)
 
-**In Arbeit:** Bisher gibt es ein Mockup (`docs/mockup.src.html`), drei Logo-Entwürfe (`docs/logo/`) und die
-Datenschicht. Die App lässt sich noch nicht bauen.
+| Zeitstrahl mit Vorschau beim Spulen | Filter nach Thema, Tag und Saal |
+| --- | --- |
+| ![Player](site/img/player.webp) | ![Kongress-Seite](site/img/kongress.webp) |
+
+**In Arbeit:** Die Bilder stammen aus dem Mockup (`docs/mockup.src.html`). Die App lässt sich noch nicht bauen,
+bisher gibt es das Projektgerüst und die Datenschicht.
+
+Vortragsbilder in den Screenshots: [media.ccc.de](https://media.ccc.de/c/40c3), 40C3, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Quelltext unter [MIT-Lizenz](LICENSE).
 
 Dieses Projekt ist nicht mit dem Chaos Computer Club oder dem VOC verbunden.
