@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const OUT = __dirname, BG = '#0D0F14', FG = '#EEF2F4';
-const FONT = '/home/user/chaosglotze/app/src/main/res/font/bricolage_grotesque.ttf';
+const FONT = path.join(__dirname, '../../app/src/main/res/font/space_grotesk.ttf');
 
 /* ---------- A: pixel lucky cat ---------- */
 // '.' = transparent. 'k' = same dark as 'K', but lying on mint (play triangle).
@@ -155,7 +155,7 @@ const vector = (id, dp, vp, g) => {
   const page = await browser.newPage();
   const shot = async (html, w, h, file) => {
     await page.setViewportSize({ width: w, height: h });
-    await page.setContent(`<style>@font-face{font-family:B;src:url(data:font/ttf;base64,${fs.readFileSync(FONT, 'base64')});font-weight:200 800}
+    await page.setContent(`<style>@font-face{font-family:B;src:url(data:font/ttf;base64,${fs.readFileSync(FONT, 'base64')});font-weight:300 700}
       *{margin:0;box-sizing:border-box}body{background:${BG};color:${FG};font:700 20px B;width:${w}px;height:${h}px;position:relative;overflow:hidden}svg{display:block}</style>${html}`);
     await page.evaluate(() => document.fonts.ready);
     if (file) await page.screenshot({ path: file });

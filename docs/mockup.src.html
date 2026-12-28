@@ -2,12 +2,12 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chaosglotze Mockup</title>
 <meta name="claude:search" content="Clickable mockup of Chaosglotze, an unofficial Android TV app for talks, live streams and ReLive recordings from media.ccc.de. Operated with arrow keys, Enter and Escape like a TV remote, or with the mouse. Dark TV interface with colour-coded tracks.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0d0f14;--s1:#171a21;--s2:#222732;--ln:#323846;--fg:#eef2f4;--mu:#9aa5b1;--ac:#4de8a5;--ai:#06251a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#05060a;color:var(--fg);font:16px/1.4 Figtree,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.08;letter-spacing:-.015em}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Space Grotesk",Figtree,sans-serif;line-height:1.08;letter-spacing:-.015em}
 #fit{position:relative;width:min(100%,calc((100vh - 180px)*16/9));aspect-ratio:16/9;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px #2a2f3a,0 0 90px #4de8a514;background:var(--bg)}
 #tv{position:absolute;left:0;top:0;width:960px;height:540px;transform-origin:0 0;background:var(--bg);overflow:hidden;font-size:13px}
 #help{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;color:var(--mu);font-size:14px}
@@ -18,13 +18,13 @@ kbd{font:600 13px Figtree;border:1px solid var(--ln);border-radius:5px;padding:1
 /* rail */
 #rail{position:absolute;z-index:5;left:0;top:0;bottom:0;width:60px;padding:16px 11px;display:flex;flex-direction:column;gap:5px;transition:width .18s;overflow:hidden}
 #rail.o{width:205px;background:#0d0f14f5;box-shadow:1px 0 0 #ffffff18}
-#rail .lg{display:flex;align-items:center;gap:9px;height:34px;margin:0 0 22px 5px;font:700 18px "Bricolage Grotesque";white-space:nowrap}
+#rail .lg{display:flex;align-items:center;gap:9px;height:34px;margin:0 0 22px 5px;font:700 18px "Space Grotesk";white-space:nowrap}
 #rail .lg img{width:30px;height:30px;object-fit:contain;flex:none}
 #rail .lg span,#rail .n span{opacity:0;transition:opacity .15s}#rail.o .lg span,#rail.o .n span{opacity:1}
 #rail .n{display:flex;align-items:center;gap:12px;height:36px;padding:0 10px;border-radius:18px;color:var(--mu);font-weight:600;white-space:nowrap;position:relative}
 #rail .n svg,.b svg,.pb svg{width:18px;height:18px;flex:none;fill:currentColor}
 #rail .n.a{color:var(--ac)}#rail .n.on{background:var(--fg);color:var(--bg)}
-#clock{position:absolute;right:30px;top:20px;z-index:4;font:600 14px "Bricolage Grotesque";color:var(--mu)}
+#clock{position:absolute;right:30px;top:20px;z-index:4;font:600 14px "Space Grotesk";color:var(--mu)}
 /* screens */
 #scr{position:absolute;inset:0 0 0 60px;overflow:hidden}
 .back{position:absolute;right:0;top:0;width:620px;height:349px;background-size:cover;background-position:center;-webkit-mask:linear-gradient(90deg,transparent,#000 55%),linear-gradient(#000 45%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 55%),linear-gradient(#000 45%,transparent);mask-composite:intersect;opacity:.62;transition:opacity .2s}.back.dim{opacity:.34}
@@ -39,10 +39,10 @@ kbd{font:600 13px Figtree;border:1px solid var(--ln);border-radius:5px;padding:1
 .th{position:relative;aspect-ratio:16/9;border-radius:7px;background:var(--s2) center/cover;overflow:hidden}
 .t.on{transform:scale(1.055)}.t.on .th{box-shadow:0 0 0 2.5px #fff}
 .th.lo{padding:19px 27px;background-origin:content-box;background-size:contain;background-repeat:no-repeat;background-color:var(--s1)}.th.lo.full{padding:0}
-.th.own{background:var(--b);color:var(--f);padding:13px 14px;display:flex;flex-direction:column;justify-content:space-between}.th.own b{font:800 45px/.85 "Bricolage Grotesque";letter-spacing:-.045em}.th.own span{font:600 13px/1.15 "Bricolage Grotesque"}.th.own em{position:absolute;right:13px;top:12px;font:600 11px Figtree;opacity:.75}
+.th.own{background:var(--b);color:var(--f);padding:13px 14px;display:flex;flex-direction:column;justify-content:space-between}.th.own b{font:700 45px/.85 "Space Grotesk";letter-spacing:-.045em}.th.own span{font:600 13px/1.15 "Space Grotesk"}.th.own em{position:absolute;right:13px;top:12px;font:600 11px Figtree;opacity:.75}
 .tl{position:relative;height:46px;border-radius:5px;background:#0008 center/100% 100%;margin-bottom:1px;filter:brightness(1.25)}.tl::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:#0009;border-radius:5px 0 0 5px}.tl i{position:absolute;z-index:1;left:var(--p);top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#fff}
 .pv{display:block;width:200px;height:112px;border-radius:5px;margin:2px -5px 4px;background-size:1000% 800%}
-#osd.sk h1,#osd.sk .sub{opacity:.12}.th .ph{position:absolute;inset:0;display:grid;place-items:center;font:700 24px "Bricolage Grotesque";color:#ffffff40;text-align:center;padding:10px}
+#osd.sk h1,#osd.sk .sub{opacity:.12}.th .ph{position:absolute;inset:0;display:grid;place-items:center;font:700 24px "Space Grotesk";color:#ffffff40;text-align:center;padding:10px}
 .bd{position:absolute;border-radius:4px;padding:1.5px 5px;font-size:10px;font-weight:700;background:#000c;right:5px;bottom:7px}
 .bd.lv{left:5px;right:auto;top:5px;bottom:auto;background:#ff4d5e;color:#fff}.bd.rl{left:5px;right:auto;top:5px;bottom:auto;background:var(--ac);color:var(--ai)}.bd.ok{left:5px;right:auto;top:5px;bottom:auto}
 .pr{position:absolute;left:0;bottom:0;height:3.5px;width:100%;background:#fff4}.pr i{display:block;height:100%;background:var(--ac)}
@@ -57,10 +57,10 @@ kbd{font:600 13px Figtree;border:1px solid var(--ln);border-radius:5px;padding:1
 .bs{display:flex;gap:10px;flex-wrap:wrap}
 /* live */
 .lvg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:8px 24px 14px}
-.lv .cur{font:600 14px/1.25 "Bricolage Grotesque";margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
-.lvg .t{width:auto}.rm{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,#000d);font:700 17px "Bricolage Grotesque"}
+.lv .cur{font:600 14px/1.25 "Space Grotesk";margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.lvg .t{width:auto}.rm{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,#000d);font:700 17px "Space Grotesk"}
 /* search */
-.kb{position:absolute;left:24px;top:58px;width:262px}.q{height:42px;background:var(--s1);border-radius:8px;padding:0 13px;display:flex;align-items:center;font:600 17px "Bricolage Grotesque";box-shadow:inset 0 -2px var(--ac)}.q i{width:2px;height:19px;background:var(--ac);margin-left:2px;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.kb{position:absolute;left:24px;top:58px;width:262px}.q{height:42px;background:var(--s1);border-radius:8px;padding:0 13px;display:flex;align-items:center;font:600 17px "Space Grotesk";box-shadow:inset 0 -2px var(--ac)}.q i{width:2px;height:19px;background:var(--ac);margin-left:2px;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
 .ks{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}.k{height:34px;border-radius:6px;background:var(--s2);display:grid;place-items:center;font-weight:600}.k.on{background:#fff;color:var(--bg)}
 /* player */
 #pl{position:absolute;inset:0;z-index:9;background:#000 center/cover;display:none}#pl.v{display:block}

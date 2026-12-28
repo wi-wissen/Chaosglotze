@@ -35,8 +35,8 @@ object QColors {
 private fun variable(res: Int, weight: Int) =
     Font(res, FontWeight(weight), variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
 
-/** Display face: Bricolage Grotesque (OFL), body face: Figtree (OFL). Both bundled in res/font. */
-val Display = FontFamily(variable(R.font.bricolage_grotesque, 600), variable(R.font.bricolage_grotesque, 700))
+/** Display face: Space Grotesk (OFL), body face: Figtree (OFL). Both bundled in res/font. */
+val Display = FontFamily(variable(R.font.space_grotesk, 600), variable(R.font.space_grotesk, 700))
 val Body = FontFamily(
     variable(R.font.figtree, 400), variable(R.font.figtree, 500),
     variable(R.font.figtree, 600), variable(R.font.figtree, 700),
