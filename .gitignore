@@ -1,0 +1,15 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.kotlin/
+*.keystore
+*.jks
+
+# Local agent worktrees
+.claude/worktrees/
+_site/
+docs/mockup.html
