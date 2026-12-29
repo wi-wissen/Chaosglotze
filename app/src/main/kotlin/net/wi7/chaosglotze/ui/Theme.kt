@@ -16,19 +16,16 @@ import net.wi7.chaosglotze.R
 
 /** Colours from the mockup. Single dark look, as usual for TV apps. */
 object QColors {
-    val Background = Color(0xFF0C1013)
-    val Surface = Color(0xFF151B20)
-    val Surface2 = Color(0xFF1F272E)
-    val Line = Color(0xFF2B353D)
+    val Background = Color(0xFF0D0F14)
+    val Surface = Color(0xFF171A21)
+    val Surface2 = Color(0xFF222732)
+    val Line = Color(0xFF323846)
     val Foreground = Color(0xFFEEF2F4)
-    val Muted = Color(0xFF93A1AA)
-    val Accent = Color(0xFFF4B63F)
-    val AccentInk = Color(0xFF231A05)
+    val Muted = Color(0xFF9AA5B1)
+    val Accent = Color(0xFF4DE8A5)
+    val AccentInk = Color(0xFF06251A)
     val Focus = Color(0xFFFFFFFF)
-    val Ard = Color(0xFF4C7FE0)
-    val Zdf = Color(0xFFEF8A2A)
-    val ThreeSat = Color(0xFFC4478F)
-    val Arte = Color(0xFFE0573E)
+    val Live = Color(0xFFFF4D5E)
 }
 
 @OptIn(ExperimentalTextApi::class)

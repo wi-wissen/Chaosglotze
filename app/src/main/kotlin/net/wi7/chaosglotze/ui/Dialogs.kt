@@ -28,11 +28,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Text
-import net.wi7.chaosglotze.ui.QIcon
-import net.wi7.chaosglotze.ui.FocusBox
-import net.wi7.chaosglotze.ui.QColors
-import net.wi7.chaosglotze.ui.QType
-import net.wi7.chaosglotze.ui.GlotzeTheme
 
 /**
  * Modal card on a dark scrim. Back dismisses. The first [MenuRow] that gets [initialFocus] takes focus when the

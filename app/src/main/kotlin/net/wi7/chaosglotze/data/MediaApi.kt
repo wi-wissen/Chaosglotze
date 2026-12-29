@@ -50,12 +50,20 @@ class MediaApi(private val http: OkHttpClient, private val clock: () -> Long = S
         AppJson.decodeFromString<List<LiveConference>>(get(STREAMS)).filter { c -> c.groups.any { it.rooms.isNotEmpty() } }
     }
 
-    /** ReLive entries of all running events and of the newest congress (its dumps outlive the live streams). */
+    /**
+     * ReLive entries of all running events and of the newest congress (its dumps outlive the live streams), without the
+     * talks that already have their final release.
+     */
     suspend fun relive(): List<ReliveTalk> = coroutineScope {
         val live = async { runCatching { live() }.getOrDefault(emptyList()).map { it.slug } }
         val congress = async { runCatching { Catalog.newestCongress(conferences())?.acronym }.getOrNull() }
         (live.await() + listOfNotNull(congress.await())).filter { it.isNotBlank() }.map { it.lowercase() }.distinct()
-            .map { slug -> async { reliveOf(slug) } }.awaitAll().flatten()
+            .map { slug -> async { reliveOf(slug).let { if (it.isEmpty()) it else unreleased(it, slug) } } }.awaitAll().flatten()
+    }
+
+    private suspend fun unreleased(talks: List<ReliveTalk>, slug: String): List<ReliveTalk> {
+        val released = runCatching { conference(slug).events.mapTo(HashSet()) { it.guid } }.getOrDefault(emptySet())
+        return talks.filter { it.guid !in released }
     }
 
     /** Not every event has ReLive, so a missing index is simply "nothing there". */
@@ -63,6 +71,12 @@ class MediaApi(private val http: OkHttpClient, private val clock: () -> Long = S
         cached("relive:$slug", LIVE_MS) { parseRelive(AppJson.decodeFromString<JsonElement>(get("$RELIVE/$slug/index.json")), slug) }
     } catch (_: HttpException) {
         emptyList()
+    }
+
+    /** Preview frames of a talk; empty when there are none. */
+    suspend fun frames(event: Event): List<Frame> {
+        val url = event.thumbnailsUrl ?: return emptyList()
+        return withContext(Dispatchers.IO) { Frames.parse(get(url), url) }
     }
 
     private suspend fun events(key: String, url: String): List<Event> =
@@ -77,7 +91,7 @@ class MediaApi(private val http: OkHttpClient, private val clock: () -> Long = S
     }
 
     private suspend fun get(url: String): String = suspendCancellableCoroutine { cont ->
-        val call = http.newCall(Request.Builder().url(url).header("Accept", "application/json").build())
+        val call = http.newCall(Request.Builder().url(url).build())
         cont.invokeOnCancellation { call.cancel() }
         call.enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) { cont.resumeWithException(e) }

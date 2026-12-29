@@ -32,18 +32,11 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
-import net.wi7.chaosglotze.ui.NoBringIntoViewSpec
-import net.wi7.chaosglotze.ui.ScreenFocus
-import net.wi7.chaosglotze.ui.MarginBringIntoViewSpec
-import net.wi7.chaosglotze.ui.rememberMarginSpec
-import net.wi7.chaosglotze.ui.snapRowOnFocus
-import net.wi7.chaosglotze.ui.tracked
-import net.wi7.chaosglotze.ui.QColors
-import net.wi7.chaosglotze.ui.QType
-import net.wi7.chaosglotze.ui.GlotzeTheme
 
 /** Height reserved for the header at the top of a screen that is scrolled to the top. */
 val HeaderHeight = 60.dp
@@ -61,9 +54,6 @@ private val AtTopTolerance = 8.dp
 @Stable
 class HeaderState {
     var visible by mutableStateOf(true)
-
-    /** True while a full-bleed hero image sits behind the header (show/episode page): the top fade is then only a light shade. */
-    var overImage by mutableStateOf(false)
 }
 
 val LocalHeaderState = staticCompositionLocalOf { HeaderState() }
@@ -121,14 +111,18 @@ fun ScreenColumn(
     modifier: Modifier = Modifier,
     topPadding: Dp = HeaderHeight,
     snapRows: Boolean = true,
+    /** Where a snapped row (index > 0) ends up below the top edge. */
+    snapMargin: Dp = SnapTopMargin,
+    /** False when the screen has a fixed part above the list, so the clock never overlaps scrolled content. */
+    reportHeader: Boolean = true,
     content: LazyListScope.() -> Unit,
 ) {
     val density = LocalDensity.current
     val spec: BringIntoViewSpec = if (snapRows) NoBringIntoViewSpec else remember(state, density, topPadding) {
         GridBringIntoViewSpec(state, with(density) { SnapTopMargin.toPx() }, with(density) { 40.dp.toPx() }, with(density) { topPadding.toPx() })
     }
-    val snapInset = with(density) { (topPadding - SnapTopMargin).roundToPx() }
-    ReportHeaderVisibility(state)
+    val snapInset = with(density) { (topPadding - snapMargin).roundToPx() }
+    if (reportHeader) ReportHeaderVisibility(state)
     CompositionLocalProvider(LocalBringIntoViewSpec provides spec, LocalRowSnapInset provides snapInset) {
         LazyColumn(
             state = state,
@@ -139,13 +133,13 @@ fun ScreenColumn(
 }
 
 @Composable
-fun RowHeader(title: String, small: String? = null, modifier: Modifier = Modifier) {
+fun RowHeader(title: String, small: String? = null, modifier: Modifier = Modifier, style: TextStyle = QType.rowTitle) {
     Row(
-        modifier.padding(start = 24.dp, top = 4.dp),
+        modifier.padding(start = 24.dp, end = 90.dp, top = 4.dp),
         verticalAlignment = Alignment.Bottom,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Text(title, style = QType.rowTitle, color = QColors.Foreground, maxLines = 1)
+        Text(title, style = style, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false), color = QColors.Foreground, maxLines = 1)
         if (small != null) Text(small, style = QType.rowSmall, color = QColors.Muted, maxLines = 1, modifier = Modifier.padding(bottom = 2.dp))
     }
 }
@@ -178,7 +172,7 @@ fun <T> HorizontalItems(
     sf: ScreenFocus,
     items: List<T>,
     keyOf: (T) -> String,
-    contentPadding: PaddingValues = PaddingValues(start = 24.dp, end = 40.dp, top = 11.dp, bottom = 17.dp),
+    contentPadding: PaddingValues = PaddingValues(start = 21.5.dp, end = 40.dp, top = 11.dp, bottom = 17.dp),
     spacing: Dp = 15.dp,
     item: @Composable (T, Modifier) -> Unit,
 ) {
@@ -188,13 +182,5 @@ fun <T> HorizontalItems(
         LazyRow(state = rowState, contentPadding = contentPadding, horizontalArrangement = Arrangement.spacedBy(spacing)) {
             items(items, key = keyOf) { value -> item(value, Modifier.tracked(sf, keyOf(value))) }
         }
-    }
-}
-
-/** Dark background host for previews. */
-@Composable
-fun PreviewHost(content: @Composable () -> Unit) {
-    GlotzeTheme {
-        Box(Modifier.fillMaxSize().background(QColors.Background)) { content() }
     }
 }

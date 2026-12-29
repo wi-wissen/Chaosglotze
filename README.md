@@ -8,8 +8,32 @@
 | --- | --- |
 | ![Player](site/img/player.webp) | ![Kongress-Seite](site/img/kongress.webp) |
 
-**In Arbeit:** Die Bilder stammen aus dem Mockup (`docs/mockup.src.html`). Die App lässt sich noch nicht bauen,
-bisher gibt es das Projektgerüst und die Datenschicht.
+**In Arbeit:** Die erste Version wird gerade getestet, den Download gibt es in Kürze unter „Releases“.
+
+## Funktionen
+
+- Livestreams aller Säle, laufende Vorträge zurückspulen, zurück zu live
+- ReLive: gerade gelaufene Vorträge, bevor die geschnittene Fassung da ist
+- alle Kongresse, Camps und Veranstaltungen, mit Filtern nach Thema, Tag und Saal
+- Zeitstrahl und Vorschaubilder beim Spulen, Tempo, Tonspuren, Untertitel, Qualität
+- Merkliste, Weiterschauen und „Gesehen“, alles nur auf dem Gerät gespeichert
+- aktualisiert sich selbst über die Releases dieses Repositorys
+
+## Entwicklung
+
+Kotlin, Compose for TV und Media3, ein Modul. Daten kommen von der öffentlichen API von media.ccc.de
+und von streaming.media.ccc.de.
+
+```
+./gradlew :app:assembleDebug            # APK bauen
+./gradlew :app:recordRoborazziDebug     # Tests ausführen und Screenshots neu aufnehmen
+```
+
+Hintergrund, Größe oder Ersatzbild eines Kongresslogos stehen in
+[`site/config/conferences.json`](site/config/conferences.json). Installierte Apps laden die Datei beim Start,
+eine Änderung braucht also kein Update. Kongresse ohne Eintrag werden automatisch passend dargestellt.
+
+Ein Release entsteht, sobald sich `version.txt` auf `main` ändert.
 
 Vortragsbilder in den Screenshots: [media.ccc.de](https://media.ccc.de/c/40c3), 40C3, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de). Quelltext unter [MIT-Lizenz](LICENSE).
 

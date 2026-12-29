@@ -4,7 +4,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import net.wi7.chaosglotze.model.Broadcaster
 
 /** Text styles at TV density (mockup px / 2). Tabular digits where numbers change. */
 object QType {
@@ -28,11 +27,4 @@ object QType {
     val menuSmall = TextStyle(fontFamily = Body, fontWeight = FontWeight.Medium, fontSize = 10.sp)
     val key = TextStyle(fontFamily = Body, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
     val mono = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 10.5.sp)
-}
-
-fun Broadcaster.color() = when (this) {
-    Broadcaster.ARD -> QColors.Ard
-    Broadcaster.ZDF -> QColors.Zdf
-    Broadcaster.THREESAT -> QColors.ThreeSat
-    Broadcaster.ARTE -> QColors.Arte
 }

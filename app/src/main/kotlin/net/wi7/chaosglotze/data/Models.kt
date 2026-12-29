@@ -42,6 +42,10 @@ data class Event(
     val duration: Long? = null,
     @SerialName("thumb_url") val thumbUrl: String? = null,
     @SerialName("poster_url") val posterUrl: String? = null,
+    /** Strip of 1000 columns, one per time slice: shows at a glance where the picture (slide) changes. */
+    @SerialName("timeline_url") val timelineUrl: String? = null,
+    /** WebVTT whose cues point into sprite sheets with preview frames. */
+    @SerialName("thumbnails_url") val thumbnailsUrl: String? = null,
     @SerialName("conference_title") val conferenceTitle: String? = null,
     @SerialName("conference_url") val conferenceUrl: String? = null,
     val recordings: List<Recording> = emptyList(),
@@ -85,6 +89,9 @@ data class LiveRoom(
     val talks: JsonElement? = null,
     val streams: List<LiveStream> = emptyList(),
 ) {
+    /** Current picture of the stream; the address stays the same, so [minute] keeps image caches from freezing it. */
+    fun picture(minute: Long): String? = (poster ?: thumb)?.withScheme()?.let { it + (if ('?' in it) "&" else "?") + "t=" + minute }
+
     val current get() = LiveTalk.parse((talks as? JsonObject)?.get("current"))
     val next get() = LiveTalk.parse((talks as? JsonObject)?.get("next"))
 }
@@ -101,13 +108,19 @@ data class LiveStream(
     fun url(proto: String): String? = ((urls as? JsonObject)?.get(proto) as? JsonObject)?.string("url")?.withScheme()
 }
 
-data class LiveTalk(val title: String, val speaker: String?, val startSeconds: Long, val endSeconds: Long) {
+data class LiveTalk(
+    val title: String,
+    val speaker: String?,
+    val startSeconds: Long,
+    val endSeconds: Long,
+    val track: String? = null,
+) {
     companion object {
         fun parse(e: JsonElement?): LiveTalk? {
             val o = e as? JsonObject ?: return null
             if (o.string("special") != null) return null
             val title = o.string("title")?.takeIf { it.isNotBlank() } ?: return null
-            return LiveTalk(title, o.string("speaker")?.takeIf { it.isNotBlank() }, o.long("start") ?: 0, o.long("end") ?: 0)
+            return LiveTalk(title, o.string("speaker")?.takeIf { it.isNotBlank() }, o.long("start") ?: 0, o.long("end") ?: 0, o.string("track"))
         }
     }
 }

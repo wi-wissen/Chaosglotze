@@ -19,10 +19,18 @@ data class Progress(val event: Event, val seconds: Long, val watched: Boolean, v
 data class LibraryData(
     val progress: Map<String, Progress> = emptyMap(),
     val bookmarks: List<Event> = emptyList(),
+    /** Where ReLive recordings were left, by player key. They have no released event yet, so they get no tile. */
+    val positions: Map<String, Long> = emptyMap(),
     /** Last chosen audio and subtitle language (null = original / off); applies to every following video. */
     val audioLanguage: String? = null,
     val subtitleLanguage: String? = null,
 ) {
+    fun isWatched(guid: String) = progress[guid]?.watched == true
+
+    /** Share already played (0..1) of a started talk, else null. */
+    fun fraction(event: Event): Float? = progress[event.guid]?.takeIf { !it.watched && it.seconds >= MIN_SECONDS && event.seconds > 0 }
+        ?.let { (it.seconds.toFloat() / event.seconds).coerceIn(0f, 1f) }
+
     fun isBookmarked(guid: String) = bookmarks.any { it.guid == guid }
 
     val continueWatching
@@ -41,6 +49,16 @@ class Library(private val file: File, private val clock: () -> Long = System::cu
     private val writer = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1))
     private val _data = MutableStateFlow(load())
     val data: StateFlow<LibraryData> = _data
+
+    /** Playing a watched talk again must not take away its mark. */
+    fun savePosition(event: Event, seconds: Long, durationSeconds: Long) {
+        val reached = durationSeconds > 0 && seconds * 100 >= durationSeconds * WATCHED_PERCENT
+        saveProgress(event, if (reached) 0 else seconds, reached || _data.value.isWatched(event.guid))
+    }
+
+    fun savePosition(key: String, seconds: Long) = change {
+        it.copy(positions = (it.positions - key + (key to seconds)).entries.toList().takeLast(MAX_POSITIONS).associate { e -> e.toPair() })
+    }
 
     fun saveProgress(event: Event, seconds: Long, watched: Boolean) = change {
         val entry = Progress(event.slim(), seconds, watched, clock())
@@ -80,5 +98,7 @@ class Library(private val file: File, private val clock: () -> Long = System::cu
 
     private companion object {
         const val MAX_PROGRESS = 500
+        const val MAX_POSITIONS = 100
+        const val WATCHED_PERCENT = 95
     }
 }

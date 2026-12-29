@@ -102,6 +102,7 @@ class FocusMemory {
     private val map = mutableMapOf<String, String>()
     operator fun get(screen: String): String? = map[screen]
     operator fun set(screen: String, key: String) { map[screen] = key }
+    fun forget(screen: String) { map.remove(screen) }
 }
 
 val LocalFocusMemory = staticCompositionLocalOf { FocusMemory() }
@@ -125,7 +126,8 @@ class ScreenFocus(private val screen: String, private val memory: FocusMemory, v
     var resolved by mutableStateOf(false)
         private set
 
-    fun resolve(rows: List<List<String>>) {
+    /** Without a remembered item the first one of [preferred] is used (same row indexes as [rows]). */
+    fun resolve(rows: List<List<String>>, preferred: List<List<String>> = rows) {
         if (resolved) return
         if (rows.none { it.isNotEmpty() }) return
         val saved = memory[screen]
@@ -136,9 +138,9 @@ class ScreenFocus(private val screen: String, private val memory: FocusMemory, v
                 return
             }
         }
-        targetRow = rows.indexOfFirst { it.isNotEmpty() }
+        targetRow = preferred.indexOfFirst { it.isNotEmpty() }
         targetCol = 0
-        current = rows[targetRow][0]
+        current = preferred[targetRow][0]
         resolved = true
     }
 
@@ -161,11 +163,11 @@ fun Modifier.tracked(sf: ScreenFocus, key: String): Modifier {
 }
 
 @Composable
-fun rememberScreenFocus(screen: String, rows: List<List<String>>): ScreenFocus {
+fun rememberScreenFocus(screen: String, rows: List<List<String>>, preferred: List<List<String>> = rows): ScreenFocus {
     val memory = LocalFocusMemory.current
     val entry = LocalContentEntry.current
     val sf = remember(screen) { ScreenFocus(screen, memory, entry) }
-    sf.resolve(rows)
+    sf.resolve(rows, preferred)
     return sf
 }
 
@@ -195,7 +197,7 @@ fun InitialFocusEffect(sf: ScreenFocus, listState: LazyListState?) {
 fun Modifier.snapRowOnFocus(listState: LazyListState, rowIndex: Int): Modifier {
     val scope = rememberCoroutineScope()
     // Row 0 sits at the content padding (header visible); later rows go to a small top margin (header hidden).
-    val inset = if (rowIndex == 0) 0 else net.wi7.chaosglotze.ui.LocalRowSnapInset.current
+    val inset = if (rowIndex == 0) 0 else LocalRowSnapInset.current
     return this.onFocusChanged { if (it.hasFocus) scope.launch { listState.animateScrollToItem(rowIndex, inset) } }
 }
 

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Runs on an Android TV emulator: starts the app, plays the first tile and a talk, takes pictures into build/tv.
+set -u
+OUT=build/tv
+mkdir -p "$OUT"
+adb logcat -c
+adb install -r app/build/outputs/apk/release/app-release.apk
+shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+key() { for k in "$@"; do adb shell input keyevent "$k"; sleep 0.6; done; }
+playing() { adb shell dumpsys media.audio_flinger 2>/dev/null | grep -c "Standby: no" || true; }
+
+adb shell am start -W -n net.wi7.chaosglotze/.MainActivity
+sleep 15; shot 01_home
+key DPAD_CENTER; sleep 15; shot 02_first_tile
+key DPAD_DOWN; sleep 1; shot 03_first_tile_controls
+key BACK BACK; sleep 2; shot 04_back
+# Rail -> conferences -> newest congress -> first talk -> play
+key BACK DPAD_DOWN DPAD_DOWN DPAD_CENTER; sleep 6; shot 05_conferences
+key DPAD_CENTER; sleep 6; shot 06_congress
+key DPAD_CENTER; sleep 6; shot 07_talk
+key DPAD_CENTER; sleep 20; shot 08_talk_playing
+key DPAD_RIGHT DPAD_RIGHT; shot 09_seek
+sleep 8; key DPAD_CENTER; shot 10_paused
+echo "audio outputs running: $(playing)"
+adb logcat -d > "$OUT/logcat.txt"
+grep -E "FATAL EXCEPTION|ANR in net.wi7" -A 25 "$OUT/logcat.txt" && exit 1
+adb shell pidof net.wi7.chaosglotze

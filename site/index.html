@@ -17,6 +17,7 @@ h1,h2{font-family:"Space Grotesk",Figtree,sans-serif;line-height:1.02;letter-spa
 h1{font-size:clamp(2.1rem,8.5vw,5.4rem);font-weight:700}
 header p{font-size:clamp(1.05rem,2.6vw,1.4rem);line-height:1.4;margin:14px 0 0;max-width:32ch;color:var(--mu)}
 a{color:var(--ac);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.bt{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 36px}.bt a{padding:13px 24px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--ac)}.b1{background:var(--ac);color:var(--bg)}.b2{color:var(--fg)}.b2:hover{color:var(--ac)}
 .st{border-left:12px solid var(--ac);padding:2px 0 2px 18px;margin:0 0 48px;max-width:60ch}
 figure{margin:0 0 56px}figure img{width:100%;height:auto;display:block;border-radius:10px;background:#0d0f14}
 figcaption{margin-top:14px;max-width:62ch;color:var(--mu)}figcaption h2{font-size:1.5rem;font-weight:700;color:var(--fg);margin-bottom:6px}
@@ -25,11 +26,12 @@ footer{border-top:1px solid var(--ln);padding:24px 0 48px;color:var(--mu);font-s
 </style></head><body>
 <main>
 <header><img src="icon.svg" width="240" height="240" alt="Weiße Pixel-Winkekatze mit grünem Play-Knopf in der Pfote"><div><h1>Chaosglotze</h1><p>Vorträge, Livestreams und ReLive von media.ccc.de auf Android TV.</p></div></header>
-<p class="st">Die App ist in Arbeit und lässt sich noch nicht herunterladen. Die Bilder zeigen den Entwurf. Den Stand siehst du <a href="https://github.com/wi-wissen/chaosglotze">auf GitHub</a>.</p>
-<figure><img src="img/start.webp" width="1600" height="902" alt="Startseite mit laufenden Livestreams vom 40C3 und einer Reihe gerade gelaufener Vorträge"><figcaption><h2>Sofort sehen, was gerade läuft</h2>Alle Säle live. Was du verpasst hast, steht als ReLive direkt darunter, noch bevor es fertig geschnitten ist.</figcaption></figure>
+<nav class="bt"><a class="b2" href="https://github.com/wi-wissen/chaosglotze">Quelltext auf GitHub</a></nav>
+<p class="st">Die erste Version wird gerade getestet. Den Download gibt es in Kürze hier.</p>
+<figure><img src="img/start.webp" width="1600" height="900" alt="Startseite mit laufenden Livestreams vom 40C3 und einer Reihe gerade gelaufener Vorträge"><figcaption><h2>Sofort sehen, was gerade läuft</h2>Alle Säle live. Was du verpasst hast, steht als ReLive direkt darunter, noch bevor es fertig geschnitten ist.</figcaption></figure>
 <div class="two">
-<figure><img loading="lazy" src="img/player.webp" width="1600" height="902" alt="Player mit farbigem Zeitstrahl und Vorschaubild beim Spulen"><figcaption><h2>Zur richtigen Folie spulen</h2>Der Zeitstrahl zeigt, wo sich das Bild ändert. Beim Spulen siehst du eine Vorschau.</figcaption></figure>
-<figure><img loading="lazy" src="img/kongress.webp" width="1600" height="902" alt="Vorträge des 40C3 mit Filtern für Thema, Tag und Saal"><figcaption><h2>Nach Themen stöbern</h2>Vorträge nach Thema, Tag und Saal filtern, beim aktuellen Congress und bei früheren.</figcaption></figure>
+<figure><img loading="lazy" src="img/player.webp" width="1600" height="900" alt="Player mit farbigem Zeitstrahl und Vorschaubild beim Spulen"><figcaption><h2>Zur richtigen Folie spulen</h2>Der Zeitstrahl zeigt, wo sich das Bild ändert. Beim Spulen siehst du eine Vorschau.</figcaption></figure>
+<figure><img loading="lazy" src="img/kongress.webp" width="1600" height="900" alt="Vorträge des 40C3 mit Filtern für Thema, Tag und Saal"><figcaption><h2>Nach Themen stöbern</h2>Vorträge nach Thema, Tag und Saal filtern, beim aktuellen Congress und bei früheren.</figcaption></figure>
 </div>
 </main>
 <footer><p>Inoffizielles Projekt, nicht mit dem Chaos Computer Club oder dem VOC verbunden.</p><p>Vortragsbilder in den Screenshots: <a href="https://media.ccc.de/c/40c3">media.ccc.de</a>, 40C3, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>. Quelltext unter MIT-Lizenz.</p></footer>

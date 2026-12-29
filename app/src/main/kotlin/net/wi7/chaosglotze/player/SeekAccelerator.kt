@@ -1,7 +1,7 @@
 package net.wi7.chaosglotze.player
 
 /**
- * Seek behaviour of the player's progress bar (see docs/SPEC.md, "Player").
+ * Seek behaviour of the player's progress bar.
  *
  * - A short press (released before [holdThresholdMs]) jumps [tapBackSeconds] back or [tapForwardSeconds] ahead.
  * - Holding the key scrubs with growing steps taken from [steps] (elapsed hold time in ms to step in seconds),

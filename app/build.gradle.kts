@@ -15,6 +15,9 @@ val appVersionCode = appVersionName.substringBefore('-').split('.').map { it.toI
     .coerceAtLeast(1)
 
 android {
+    // Logo tuning and room names: one file for the website (live updates) and the APK (fallback).
+    sourceSets["main"].assets.srcDir("../site/config")
+
     namespace = "net.wi7.chaosglotze"
     compileSdk = 36
 
@@ -24,6 +27,7 @@ android {
         targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersionName
+        buildConfigField("String", "UPDATE_REPO", "\"wi-wissen/chaosglotze\"")
     }
 
     // Signing data comes from environment variables, never from the repository.
@@ -33,8 +37,8 @@ android {
             create("release") {
                 storeFile = file(keystorePath)
                 storePassword = System.getenv("CG_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("CG_KEY_ALIAS")
-                keyPassword = System.getenv("CG_KEY_PASSWORD")
+                keyAlias = "chaosglotze"
+                keyPassword = System.getenv("CG_KEYSTORE_PASSWORD")
             }
         }
     }
@@ -44,7 +48,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
+            // Without the key (CI, local tests) the build is signed with the debug key.
+            signingConfig = signingConfigs.getByName(if (keystorePath != null) "release" else "debug")
         }
     }
 

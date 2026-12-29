@@ -54,6 +54,14 @@ object Playables {
                 .thenByDescending { it.label.split('-').size }
                 .thenByDescending { it.label == event.originalLanguage },
         )
+        .let(::withoutContained)
+
+    /** A "deu-eng" file already carries both audio tracks, so the single-language files add nothing. */
+    private fun withoutContained(versions: List<Version>): List<Version> {
+        val first = versions.firstOrNull() ?: return versions
+        val languages = first.label.split('-')
+        return versions.filter { it === first || it.kind != first.kind || !languages.containsAll(it.label.split('-')) }
+    }
 
     private fun isSlides(r: Recording) = r.folder.orEmpty().startsWith("slides", ignoreCase = true)
 
@@ -75,6 +83,8 @@ object Playables {
     /** Streams of a room: original first, then translations, then slides. Audio only when there is no video. */
     fun liveVersions(room: LiveRoom): List<Version> {
         val video = room.streams.mapNotNull { s ->
+            // Audio streams carry an "hls" URL, too.
+            if (s.type == "audio") return@mapNotNull null
             val url = s.url("hls") ?: return@mapNotNull null
             val kind = when {
                 s.type == "slides" -> Version.Kind.SLIDES
@@ -85,7 +95,7 @@ object Playables {
         }.distinctBy { it.sources.first().url }.sortedWith(compareBy { listOf(1, 3, 0, 2, 4)[it.kind.ordinal] })
         if (video.isNotEmpty()) return video
         return room.streams.mapNotNull { s ->
-            val (proto, mime) = listOf("mp3" to "audio/mpeg", "opus" to "audio/ogg").firstOrNull { s.url(it.first) != null } ?: return@mapNotNull null
+            val (proto, mime) = listOf("hls" to HLS, "mp3" to "audio/mpeg", "opus" to "audio/ogg").firstOrNull { s.url(it.first) != null } ?: return@mapNotNull null
             Version(Version.Kind.AUDIO, translationLabel(s), listOf(Source(s.url(proto)!!, mime, null)))
         }
     }
@@ -100,7 +110,7 @@ object Playables {
         live = true, versions = liveVersions(room),
     )
 
-    /** ReLive dumps start about 15 minutes before the talk; playback starts [RELIVE_SKIP_SECONDS] in. */
+    /** ReLive dumps start 15 minutes before the scheduled talk; playback starts [RELIVE_SKIP_SECONDS] in. */
     const val RELIVE_SKIP_SECONDS = 14 * 60L
 
     fun ofRelive(talk: ReliveTalk) = Playable(
