@@ -172,7 +172,7 @@ private fun Caption(item: Item, focused: Boolean) {
             is Item.Relive -> Meta(
                 listOf(
                     item.talk.room,
-                    if (item.talk.isLive) stringResource(R.string.relive_from_start) else stringResource(R.string.time_at, clock(Instant.ofEpochSecond(item.talk.startSeconds))),
+                    if (item.talk.isLive) stringResource(R.string.relive_from_start) else startTime(Instant.ofEpochSecond(item.talk.startSeconds)),
                 ).filter { it.isNotBlank() }.joinToString(" · "),
             )
             is Item.Conf -> Meta(stringResource(R.string.conference_updated, date(Catalog.instant(item.conference.lastReleasedAt))))

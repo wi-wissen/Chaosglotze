@@ -15,6 +15,9 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 
 /** Recorded answers of the public APIs (40C3, December 2026), reduced to the fields the app reads. */
 object Fixtures {
+    /** A normal day without any event: nothing is live and new talks come from everywhere. */
+    @Volatile var quiet = false
+
     private val root = File("src/test/resources/fixtures")
     fun text(name: String) = File(root, name).readText()
 
@@ -34,6 +37,8 @@ object Fixtures {
     }
 
     private fun answer(url: String): ByteArray? {
+        if (quiet && "streams/v2.json" in url) return "[]".toByteArray()
+        if (quiet && "/events/recent" in url) return text("recent_quiet.json").toByteArray()
         val path = url.substringAfter("://").substringAfter('/')
         val file = when {
             url.endsWith("/public/conferences") -> "conferences.json"

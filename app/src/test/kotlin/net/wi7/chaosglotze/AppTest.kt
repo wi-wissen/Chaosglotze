@@ -76,7 +76,7 @@ abstract class AppTest(private val locale: String) {
     @get:Rule val rule = createAndroidComposeRule<androidx.activity.ComponentActivity>()
 
     /** During the third day of 40C3, when the answers were recorded. */
-    private val now = Instant.ofEpochSecond(1798500400)
+    private var now = Instant.ofEpochSecond(1798500400)
     private val dir = Files.createTempDirectory("app").toFile()
     private val container = Container(
         MediaApi(Fixtures.http), Library(File(dir, "library.json")) { now.toEpochMilli() },
@@ -158,6 +158,22 @@ abstract class AppTest(private val locale: String) {
         assertTrue(rule.onAllNodes(hasText("Security Nightmares", substring = true, ignoreCase = true)).fetchSemanticsNodes().isNotEmpty())
         open(Page.Top(Tab.BOOKMARKS)); snap("bookmarks")
         open(Page.Top(Tab.SETTINGS)); snap("settings")
+    }
+
+    /** Months after the congress. */
+    protected fun quiet() {
+        now = Instant.parse("2027-05-12T18:30:00Z")
+        Fixtures.quiet = true
+        try {
+            start()
+            assertTrue(rule.onAllNodes(hasText("LIVE")).fetchSemanticsNodes().isEmpty())
+            assertTrue(rule.onAllNodes(hasText("RELIVE")).fetchSemanticsNodes().isEmpty())
+            snap("home_quiet")
+            press(Key.DirectionDown); snap("home_quiet_scrolled")
+            open(Page.Top(Tab.LIVE)); snap("live_quiet")
+        } finally {
+            Fixtures.quiet = false
+        }
     }
 
     protected fun remote() {
@@ -255,6 +271,7 @@ private const val TV = "w960dp-h540dp-land-television-xhdpi"
 @Config(sdk = [35], application = Application::class, qualifiers = "de-$TV")
 class GermanAppTest : AppTest("de") {
     @Test fun allPages() = pages()
+    @Test fun quietDay() = quiet()
     @Test fun remoteControl() = remote()
     @Test fun conferenceFilter() = filter()
     @Test fun playerControls() = osd()

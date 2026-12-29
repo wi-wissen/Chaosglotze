@@ -8,7 +8,8 @@
 | --- | --- |
 | ![Player](site/img/player.webp) | ![Kongress-Seite](site/img/kongress.webp) |
 
-**In Arbeit:** Die erste Version wird gerade getestet, den Download gibt es in Kürze unter „Releases“.
+**[App herunterladen](https://github.com/wi-wissen/chaosglotze/releases/latest/download/chaosglotze.apk)** (Android TV oder Google TV ab Android 8). Beim Installieren musst du Apps aus dieser Quelle
+einmal erlauben, danach aktualisiert sich die App selbst.
 
 ## Funktionen
 

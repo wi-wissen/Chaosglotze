@@ -38,6 +38,13 @@ fun clock(at: Instant): String {
     return DateTimeFormatter.ofPattern(pattern, Locale.getDefault()).format(at.atZone(ZoneId.systemDefault()))
 }
 
+/** "23:00 Uhr", with the date in front once it is not from the last hours any more. */
+@Composable
+fun startTime(at: Instant): String {
+    val time = stringResource(R.string.time_at, clock(at))
+    return if (rememberNow().epochSecond - at.epochSecond < 20 * 3600) time else date(at) + ", " + time
+}
+
 fun date(at: Instant): String =
     DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()).format(at.atZone(ZoneId.systemDefault()))
 

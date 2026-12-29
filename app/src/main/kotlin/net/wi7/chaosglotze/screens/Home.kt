@@ -41,6 +41,7 @@ import net.wi7.chaosglotze.data.LibraryData
 import net.wi7.chaosglotze.data.LiveConference
 import net.wi7.chaosglotze.data.MediaApi
 import net.wi7.chaosglotze.data.ReliveTalk
+import net.wi7.chaosglotze.data.Topic
 import net.wi7.chaosglotze.ui.ContentRow
 import net.wi7.chaosglotze.ui.InitialFocusEffect
 import net.wi7.chaosglotze.ui.Item
@@ -56,6 +57,7 @@ import net.wi7.chaosglotze.ui.minutes
 import net.wi7.chaosglotze.ui.rememberLoad
 import net.wi7.chaosglotze.ui.rememberNow
 import net.wi7.chaosglotze.ui.rememberScreenFocus
+import net.wi7.chaosglotze.ui.startTime
 import net.wi7.chaosglotze.ui.tagsOf
 
 data class HomeData(
@@ -95,7 +97,10 @@ private fun rows(d: HomeData, library: LibraryData): List<HomeRow> {
     val name = d.congress?.acronym?.uppercase().orEmpty()
     val talks = d.congress?.events.orEmpty()
     // While a congress is fresh its talks come first; later in the year the news from everywhere are more useful.
-    val fresh = Duration.between(Catalog.instant(d.congress?.lastReleasedAt), rememberNow()).toDays() < 45
+    val now = rememberNow()
+    val fresh = Duration.between(Catalog.instant(d.congress?.lastReleasedAt), now).toDays() < 45
+    // Some recordings never get a final release; "just finished" must not show them for months.
+    val relive = d.relive.filter { !it.isLive && now.epochSecond - it.startSeconds < 7 * 86_400 }
     val live = d.live.flatMap { c -> c.groups.flatMap { it.rooms }.filter { it.current != null }.map { Item.Live(c, it) } }
     val recent = HomeRow("recent", stringResource(R.string.row_recent), null, d.recent.filter { !fresh || it.conferenceAcronym != d.congress?.acronym }.take(15).map { Item.Talk(it) })
     val newest = HomeRow(
@@ -104,7 +109,7 @@ private fun rows(d: HomeData, library: LibraryData): List<HomeRow> {
     )
     return listOf(
         HomeRow("live", stringResource(R.string.row_live), d.live.firstOrNull()?.conference, live),
-        HomeRow("relive", stringResource(R.string.row_relive), stringResource(R.string.row_relive_small), d.relive.filter { !it.isLive }.take(15).map { Item.Relive(it) }),
+        HomeRow("relive", stringResource(R.string.row_relive), stringResource(R.string.row_relive_small), relive.take(15).map { Item.Relive(it) }),
         HomeRow("continue", stringResource(R.string.row_continue), null, library.continueWatching.take(15).map { Item.Talk(it) }),
         newest, recent,
         HomeRow("popular", stringResource(R.string.row_popular_from, name), null, Catalog.sorted(talks, Catalog.Sort.POPULAR).take(15).map { Item.Talk(it) }),
@@ -168,7 +173,7 @@ private fun Hero(item: Item, modifier: Modifier) {
     val library = LocalLibrary.current
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom)) {
         val topic = when (item) {
-            is Item.Talk -> tagsOf(item.event).topics.firstOrNull()
+            is Item.Talk -> tagsOf(item.event).topics.firstOrNull { Topic.of(it) != null }
             is Item.Live -> item.room.current?.track
             else -> null
         }
@@ -182,7 +187,7 @@ private fun Hero(item: Item, modifier: Modifier) {
                 item.room.current?.title ?: item.room.display, item.room.current?.speaker.orEmpty(),
                 listOfNotNull(item.room.display, item.room.current?.let { stringResource(R.string.time_range, clock(Instant.ofEpochSecond(it.startSeconds)), clock(Instant.ofEpochSecond(it.endSeconds))) }),
             )
-            is Item.Relive -> Triple(item.talk.title, "", listOf(item.talk.room, stringResource(R.string.time_at, clock(Instant.ofEpochSecond(item.talk.startSeconds))), minutes(item.talk.durationSeconds)))
+            is Item.Relive -> Triple(item.talk.title, "", listOf(item.talk.room, startTime(Instant.ofEpochSecond(item.talk.startSeconds)), minutes(item.talk.durationSeconds)))
             is Item.Conf -> Triple(item.conference.name, "", emptyList())
         }
         Text(title, style = QType.heroTitle.copy(fontSize = 28.sp, lineHeight = 31.sp), color = QColors.Foreground, maxLines = 3, overflow = TextOverflow.Ellipsis)
