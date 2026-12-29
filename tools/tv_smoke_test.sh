@@ -22,6 +22,8 @@ key DPAD_CENTER; sleep 20; shot 08_talk_playing
 key DPAD_RIGHT DPAD_RIGHT; shot 09_seek
 sleep 8; key DPAD_CENTER; shot 10_paused
 echo "audio outputs running: $(playing)"
-adb logcat -d > "$OUT/logcat.txt"
-grep -E "FATAL EXCEPTION|ANR in net.wi7" -A 25 "$OUT/logcat.txt" && exit 1
+# Only the lines about this app; the pictures end up in a public branch.
+adb logcat -d --pid="$(adb shell pidof net.wi7.chaosglotze)" > "$OUT/logcat.txt"
+adb logcat -d -b crash > "$OUT/crash.txt"
+grep -A 25 "net.wi7.chaosglotze" "$OUT/crash.txt" && exit 1
 adb shell pidof net.wi7.chaosglotze

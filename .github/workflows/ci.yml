@@ -23,6 +23,8 @@ jobs:
   # Installs the app on an Android TV emulator and plays a talk and a stream from the real servers.
   tv:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -44,3 +46,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: tv, path: build/tv }
+      # The branch only ever holds the pictures of the last run.
+      - name: Put the pictures into the branch tv-test
+        if: always() && github.event_name == 'push'
+        run: |
+          cd build/tv
+          git init -q -b tv-test
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "TV emulator run for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" tv-test
