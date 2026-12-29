@@ -8,7 +8,8 @@
 | --- | --- |
 | ![Player](site/img/player.webp) | ![Kongress-Seite](site/img/kongress.webp) |
 
-**[App herunterladen](https://github.com/wi-wissen/chaosglotze/releases/latest/download/chaosglotze.apk)** (Android TV oder Google TV ab Android 8). Beim Installieren musst du Apps aus dieser Quelle
+**[App herunterladen](https://github.com/wi-wissen/chaosglotze/releases/latest/download/chaosglotze.apk)** (Android TV oder Google TV ab Android 8), am Fernseher über
+den Kurzlink [t1p.de/cga](https://t1p.de/cga). Beim Installieren musst du Apps aus dieser Quelle
 einmal erlauben, danach aktualisiert sich die App selbst.
 
 ## Funktionen

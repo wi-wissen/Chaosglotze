@@ -21,10 +21,12 @@ import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import net.wi7.chaosglotze.LocalContainer
 import net.wi7.chaosglotze.R
+import net.wi7.chaosglotze.data.AppConfig
 import net.wi7.chaosglotze.data.Catalog
 import net.wi7.chaosglotze.data.Conference
 import net.wi7.chaosglotze.data.LiveConference
 import net.wi7.chaosglotze.data.ReliveTalk
+import net.wi7.chaosglotze.data.TalkTags
 import net.wi7.chaosglotze.data.Topic
 import net.wi7.chaosglotze.ui.ContentRow
 import net.wi7.chaosglotze.ui.HorizontalItems
@@ -129,13 +131,12 @@ fun LiveContent(data: LiveData) {
 @Composable
 fun ConferencesScreen() {
     val api = LocalContainer.current.api
-    Loaded(rememberLoad("conferences") { api.conferences() }) { ConferencesContent(it) }
+    Loaded(rememberLoad("conferences") { Catalog.series(api.conferences()) }) { ConferencesContent(it) }
 }
 
 @Composable
-fun ConferencesContent(conferences: List<Conference>) {
-    val series = remember(conferences) { Catalog.series(conferences) }
-    val sf = rememberScreenFocus("tab:CONFERENCES", series.map { s -> s.conferences.map { "${s.key}/${it.acronym}" } })
+fun ConferencesContent(series: List<Catalog.Series>) {
+    val sf = rememberScreenFocus("tab:CONFERENCES", remember(series) { series.map { s -> s.conferences.map { "${s.key}/${it.acronym}" } } })
     val list = rememberLazyListState()
     ScreenColumn(list, topPadding = 48.dp) {
         series.forEachIndexed { i, s ->
@@ -160,22 +161,35 @@ fun ConferencesContent(conferences: List<Conference>) {
 @Composable
 fun ConferenceScreen(conference: Conference) {
     val api = LocalContainer.current.api
-    Loaded(rememberLoad("conference:${conference.acronym}") { api.conference(conference.acronym) }) { ConferenceContent(it) }
+    val config = LocalAppConfig.current
+    Loaded(rememberLoad("talks:${conference.acronym}") { ConferenceData.of(api.conference(conference.acronym), config) }) { ConferenceContent(it) }
+}
+
+/** A conference with everything the filters need, worked out in the background. */
+class ConferenceData(val conference: Conference, val tags: Map<String, TalkTags>, val facets: Catalog.Facets, private val sorted: Map<Catalog.Sort, List<Item.Talk>>) {
+    fun talks(filter: Catalog.Filter) = sorted.getValue(filter.sort).filter { filter.accepts(tags.getValue(it.event.guid)) }
+
+    companion object {
+        fun of(c: Conference, config: AppConfig): ConferenceData {
+            val tags = c.events.associate { it.guid to Catalog.tags(it, c.acronym, config::isRoom) }
+            val items = c.events.associate { it.guid to Item.Talk(it) }
+            return ConferenceData(c, tags, Catalog.facets(tags.values), Catalog.Sort.entries.associateWith { s -> Catalog.sorted(c.events, s).map { items.getValue(it.guid) } })
+        }
+    }
 }
 
 private class Chip(val key: String, val label: String, val selected: Boolean, val color: Color? = null, val onClick: () -> Unit)
 
 @Composable
-fun ConferenceContent(conference: Conference, initialFilter: Catalog.Filter = Catalog.Filter()) {
+fun ConferenceContent(data: ConferenceData) {
     val container = LocalContainer.current
-    val config = LocalAppConfig.current
+    val conference = data.conference
+    val facets = data.facets
     val filterKey = "filter:${conference.acronym}"
-    var filter by remember { mutableStateOf(container.loads[filterKey] as? Catalog.Filter ?: initialFilter) }
+    var filter by remember { mutableStateOf(container.loads[filterKey] as? Catalog.Filter ?: Catalog.Filter()) }
     fun set(f: Catalog.Filter) { filter = f; container.loads[filterKey] = f }
 
-    val tags = remember(conference, config) { conference.events.associateWith { Catalog.tags(it, conference.acronym, config::isRoom) } }
-    val facets = remember(tags) { Catalog.facets(tags.values) }
-    val events = remember(tags, filter) { Catalog.sorted(conference.events.filter { filter.accepts(tags.getValue(it)) }, filter.sort) }
+    val items = remember(data, filter) { data.talks(filter) }
 
     val topics = if (facets.topics.isEmpty()) emptyList() else
         listOf(Chip("topic:", stringResource(R.string.filter_all_topics), filter.topic == null) { set(filter.copy(topic = null)) }) +
@@ -191,7 +205,6 @@ fun ConferenceContent(conference: Conference, initialFilter: Catalog.Filter = Ca
         facets.days.map { d -> Chip("day:$d", stringResource(R.string.filter_day, d), filter.day == d) { set(filter.copy(day = if (filter.day == d) null else d)) } } +
         facets.rooms.map { r -> Chip("room:$r", r, filter.room == r) { set(filter.copy(room = if (filter.room == r) null else r)) } }
 
-    val items = events.map { Item.Talk(it) }
     val chipRows = listOf(topics, more).filter { it.isNotEmpty() }
     val gridRows = items.chunked(COLUMNS).map { r -> r.map { it.key } }
     val rows = listOf(emptyList<String>()) + chipRows.map { r -> r.map { it.key } } + gridRows
@@ -200,7 +213,7 @@ fun ConferenceContent(conference: Conference, initialFilter: Catalog.Filter = Ca
     val sf = rememberScreenFocus("conference:${conference.acronym}", rows, preferred = firstTalkRow)
     val list = rememberLazyListState()
     ScreenColumn(list, topPadding = 36.dp, snapRows = false) {
-        item(key = "title") { PageTitle(conference.name, stringResource(R.string.talks_count, events.size)) }
+        item(key = "title") { PageTitle(conference.name, stringResource(R.string.talks_count, items.size)) }
         chipRows.forEachIndexed { i, chips ->
             item(key = "chips:$i") {
                 HorizontalItems(rowIndex = i + 1, sf = sf, items = chips, keyOf = { it.key }, contentPadding = ChipPadding, spacing = 7.dp) { c, m ->

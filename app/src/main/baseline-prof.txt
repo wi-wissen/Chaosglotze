@@ -1,0 +1,5 @@
+# Lets Android compile the app ahead of time instead of interpreting it (Compose brings its own rules).
+HSPLnet/wi7/chaosglotze/**->**(**)**
+Lnet/wi7/chaosglotze/**;
+HSPLcoil3/**->**(**)**
+Lcoil3/**;

@@ -23,7 +23,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import net.wi7.chaosglotze.LocalContainer
 import net.wi7.chaosglotze.R
 
@@ -48,7 +50,7 @@ class LoadState<T : Any>(initial: T?) {
     }
 }
 
-/** Loads a value for a page and, with [refreshMs], keeps it fresh. A failed refresh keeps the old value. */
+/** Loads (and prepares) a value for a page in the background and, with [refreshMs], keeps it fresh. A failed refresh keeps the old value. */
 @Suppress("UNCHECKED_CAST")
 @Composable
 fun <T : Any> rememberLoad(key: String, refreshMs: Long? = null, load: suspend () -> T): LoadState<T> {
@@ -57,7 +59,7 @@ fun <T : Any> rememberLoad(key: String, refreshMs: Long? = null, load: suspend (
     LaunchedEffect(key, state.attempt) {
         while (true) {
             try {
-                val v = load()
+                val v = withContext(Dispatchers.Default) { load() }
                 cache[key] = v
                 state.value = v
                 state.failed = false

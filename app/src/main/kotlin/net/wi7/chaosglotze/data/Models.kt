@@ -92,8 +92,8 @@ data class LiveRoom(
     /** Current picture of the stream; the address stays the same, so [minute] keeps image caches from freezing it. */
     fun picture(minute: Long): String? = (poster ?: thumb)?.withScheme()?.let { it + (if ('?' in it) "&" else "?") + "t=" + minute }
 
-    val current get() = LiveTalk.parse((talks as? JsonObject)?.get("current"))
-    val next get() = LiveTalk.parse((talks as? JsonObject)?.get("next"))
+    val current by lazy { LiveTalk.parse((talks as? JsonObject)?.get("current")) }
+    val next by lazy { LiveTalk.parse((talks as? JsonObject)?.get("next")) }
 }
 
 @Serializable

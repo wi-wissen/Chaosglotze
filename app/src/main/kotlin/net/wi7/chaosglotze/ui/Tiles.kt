@@ -21,13 +21,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -104,7 +107,9 @@ private fun BoxScope.LivePicture(item: Item.Live) {
 }
 
 @Composable
-private fun Picture(url: String?) {
+private fun BoxScope.Picture(url: String?) {
+    // Placeholder until the picture is there (and when there is none).
+    Image(painterResource(R.drawable.ic_logo), null, Modifier.align(Alignment.Center).size(42.dp).alpha(0.16f))
     if (url != null) AsyncImage(url, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
 }
 
@@ -175,7 +180,7 @@ private fun Caption(item: Item, focused: Boolean) {
                     if (item.talk.isLive) stringResource(R.string.relive_from_start) else startTime(Instant.ofEpochSecond(item.talk.startSeconds)),
                 ).filter { it.isNotBlank() }.joinToString(" · "),
             )
-            is Item.Conf -> Meta(stringResource(R.string.conference_updated, date(Catalog.instant(item.conference.lastReleasedAt))))
+            is Item.Conf -> Meta(stringResource(R.string.conference_updated, remember(item.conference) { date(Catalog.instant(item.conference.lastReleasedAt)) }))
         }
     }
 }

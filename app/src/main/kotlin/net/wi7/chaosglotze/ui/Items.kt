@@ -1,6 +1,7 @@
 package net.wi7.chaosglotze.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import net.wi7.chaosglotze.data.AppConfig
 import net.wi7.chaosglotze.data.Catalog
@@ -39,4 +40,7 @@ val LocalLibrary = staticCompositionLocalOf { LibraryData() }
 val LocalAppConfig = staticCompositionLocalOf { AppConfig() }
 
 @Composable
-fun tagsOf(event: Event): TalkTags = Catalog.tags(event, event.conferenceAcronym, LocalAppConfig.current::isRoom)
+fun tagsOf(event: Event): TalkTags {
+    val config = LocalAppConfig.current
+    return remember(event, config) { Catalog.tags(event, event.conferenceAcronym, config::isRoom) }
+}

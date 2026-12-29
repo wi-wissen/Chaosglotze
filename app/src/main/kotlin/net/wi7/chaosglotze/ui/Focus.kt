@@ -198,7 +198,12 @@ fun Modifier.snapRowOnFocus(listState: LazyListState, rowIndex: Int): Modifier {
     val scope = rememberCoroutineScope()
     // Row 0 sits at the content padding (header visible); later rows go to a small top margin (header hidden).
     val inset = if (rowIndex == 0) 0 else LocalRowSnapInset.current
-    return this.onFocusChanged { if (it.hasFocus) scope.launch { listState.animateScrollToItem(rowIndex, inset) } }
+    var inside by remember { mutableStateOf(false) }
+    return this.onFocusChanged {
+        // Only when the focus enters the row, not for every step inside it.
+        if (it.hasFocus && !inside) scope.launch { listState.animateScrollToItem(rowIndex, inset) }
+        inside = it.hasFocus
+    }
 }
 
 /** Bring-into-view behaviour: keeps the focused item at least [lead] from the start and [trail] from the end. */

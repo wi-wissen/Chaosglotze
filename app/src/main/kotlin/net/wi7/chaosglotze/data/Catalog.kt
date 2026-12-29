@@ -2,6 +2,8 @@ package net.wi7.chaosglotze.data
 
 import java.time.Instant
 import java.time.OffsetDateTime
+import java.util.Optional
+import java.util.concurrent.ConcurrentHashMap
 
 /** Tags of a talk, sorted by meaning. The API mixes tracks, rooms, days, languages, ids and years in one list. */
 data class TalkTags(val topics: List<String>, val room: String?, val day: Int?)
@@ -24,12 +26,14 @@ object Catalog {
      * [minSize] editions (most recently active first), then everything else.
      */
     fun series(conferences: List<Conference>, minSize: Int = 4, recent: Int = 12): List<Series> {
-        val filled = conferences.filter { it.lastReleasedAt != null }.sortedByDescending { instant(it.lastReleasedAt) }
+        // Parsing dates is slow on a TV, so every date is read only once.
+        val dates = conferences.filter { it.lastReleasedAt != null }.associateWith { instant(it.lastReleasedAt) }
+        val filled = dates.keys.sortedByDescending { dates.getValue(it) }
         val groups = filled.groupBy(::seriesKey)
         fun row(key: String, items: List<Conference>) = if (items.isEmpty()) emptyList() else listOf(Series(key, items))
         val congress = groups[CONGRESS].orEmpty().sortedByDescending { it.slug }
         val (big, small) = groups.filterKeys { it != CONGRESS && it != CAMP && it != OTHER }.entries.partition { it.value.size >= minSize }
-        val rest = (small.flatMap { it.value } + groups[OTHER].orEmpty()).sortedByDescending { instant(it.lastReleasedAt) }
+        val rest = (small.flatMap { it.value } + groups[OTHER].orEmpty()).sortedByDescending { dates.getValue(it) }
         return row(CONGRESS, congress) + row(RECENT, filled.filter { seriesKey(it) != CONGRESS }.take(recent)) +
             row(CAMP, groups[CAMP].orEmpty()) + big.map { Series(it.key, it.value) } + row(OTHER, rest)
     }
@@ -85,7 +89,8 @@ object Catalog {
 
     fun sorted(events: List<Event>, sort: Sort): List<Event> = when (sort) {
         // release_date is often only a day, so the talk's own time breaks ties.
-        Sort.NEWEST -> events.sortedWith(compareByDescending<Event> { it.releaseDate.orEmpty().take(10) }.thenByDescending { instant(it.date) })
+        Sort.NEWEST -> events.map { it to instant(it.date) }
+            .sortedWith(compareByDescending<Pair<Event, Instant>> { it.first.releaseDate.orEmpty().take(10) }.thenByDescending { it.second }).map { it.first }
         Sort.POPULAR -> events.sortedByDescending { it.viewCount }
         Sort.TITLE -> events.sortedBy { it.title.lowercase() }
     }
@@ -120,10 +125,13 @@ enum class Topic(val color: Long, private vararg val words: String) {
     ;
 
     companion object {
+        private val separator = Regex("[^\\p{L}]+")
+        private val known = ConcurrentHashMap<String, Optional<Topic>>()
+
         /** Whole words only, so "Art" does not match "Smart Home". */
-        fun of(tag: String): Topic? {
-            val words = tag.lowercase().split(Regex("[^\\p{L}]+")).toSet()
-            return entries.firstOrNull { t -> t.words.any { it in words } }
-        }
+        fun of(tag: String): Topic? = known.getOrPut(tag) {
+            val words = tag.lowercase().split(separator).toSet()
+            Optional.ofNullable(entries.firstOrNull { t -> t.words.any { it in words } })
+        }.orElse(null)
     }
 }

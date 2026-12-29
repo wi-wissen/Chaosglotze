@@ -42,7 +42,7 @@ jobs:
           arch: x86
           profile: tv_1080p
           disable-animations: false
-          script: bash tools/tv_smoke_test.sh
+          script: bash tools/tv_smoke_test.sh && bash tools/tv_speed.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: tv, path: build/tv }

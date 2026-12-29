@@ -4,6 +4,7 @@ import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -35,14 +36,14 @@ fun rememberNow(): Instant {
 @Composable
 fun clock(at: Instant): String {
     val pattern = if (DateFormat.is24HourFormat(LocalContext.current)) "HH:mm" else "h:mm a"
-    return DateTimeFormatter.ofPattern(pattern, Locale.getDefault()).format(at.atZone(ZoneId.systemDefault()))
+    return remember(at, pattern) { DateTimeFormatter.ofPattern(pattern, Locale.getDefault()).format(at.atZone(ZoneId.systemDefault())) }
 }
 
 /** "23:00 Uhr", with the date in front once it is not from the last hours any more. */
 @Composable
 fun startTime(at: Instant): String {
     val time = stringResource(R.string.time_at, clock(at))
-    return if (rememberNow().epochSecond - at.epochSecond < 20 * 3600) time else date(at) + ", " + time
+    return if (rememberNow().epochSecond - at.epochSecond < 20 * 3600) time else remember(at) { date(at) } + ", " + time
 }
 
 fun date(at: Instant): String =

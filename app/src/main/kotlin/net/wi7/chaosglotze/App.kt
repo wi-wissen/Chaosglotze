@@ -15,6 +15,7 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import net.wi7.chaosglotze.data.ConfigStore
@@ -37,6 +38,7 @@ class Container(val api: MediaApi, val library: Library, val config: ConfigStore
 
 val LocalContainer = staticCompositionLocalOf<Container> { error("no container") }
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class GlotzeApp : Application(), SingletonImageLoader.Factory {
     private val http by lazy {
         OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS)
@@ -60,6 +62,8 @@ class GlotzeApp : Application(), SingletonImageLoader.Factory {
 
     override fun newImageLoader(context: PlatformContext) = ImageLoader.Builder(context)
         .components { add(OkHttpNetworkFetcherFactory(callFactory = { http })) }
+        // A TV has four slow cores; pictures must not take the ones that draw the interface.
+        .decoderCoroutineContext(Dispatchers.Default.limitedParallelism(2))
         .crossfade(150)
         .build()
 }
