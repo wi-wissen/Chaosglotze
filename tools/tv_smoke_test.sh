@@ -14,6 +14,9 @@ sleep 15; shot 01_home
 key DPAD_CENTER; sleep 15; shot 02_first_tile
 key DPAD_DOWN; sleep 1; shot 03_first_tile_controls
 key BACK BACK; sleep 2; shot 04_back
+key DPAD_DOWN DPAD_CENTER; sleep 20; shot 04_relive
+key DPAD_DOWN; shot 04_relive_controls
+key BACK BACK; sleep 2; shot 04_relive_back
 # Rail -> conferences -> newest congress -> first talk -> play
 key BACK DPAD_DOWN DPAD_DOWN DPAD_CENTER; sleep 6; shot 05_conferences
 key DPAD_CENTER; sleep 6; shot 06_congress
