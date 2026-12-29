@@ -2,12 +2,13 @@
 # Measures how long the main thread needs per frame while moving around, for the last release and for this build.
 set -u
 OUT=build/tv; mkdir -p "$OUT"; PKG=net.wi7.chaosglotze
-curl -sL -o build/last.apk https://github.com/wi-wissen/chaosglotze/releases/download/${1:-v1.0.0}/chaosglotze.apk
+curl -sL -o build/last.apk https://github.com/wi-wissen/chaosglotze/releases/latest/download/chaosglotze.apk
 frames() { # name keys...
   local name=$1; shift
   adb shell dumpsys gfxinfo $PKG reset > /dev/null
   adb shell "for k in $*; do input keyevent \$k; done"; sleep 1
   adb shell dumpsys gfxinfo $PKG framestats | python3 tools/framestats.py "$name"
+  adb exec-out screencap -p > "$OUT/speed_${name// /_}.png"
 }
 for v in last new; do
   adb uninstall $PKG > /dev/null 2>&1

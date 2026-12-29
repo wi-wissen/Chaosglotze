@@ -30,7 +30,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew --console=plain :app:assembleRelease
+      # A high version, otherwise the app offers the last release and its dialog covers everything.
+      - run: ./gradlew --console=plain :app:assembleRelease -PappVersionName=99.0.0
       - name: Allow hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

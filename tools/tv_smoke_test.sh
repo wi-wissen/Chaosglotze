@@ -5,7 +5,11 @@ OUT=build/tv
 mkdir -p "$OUT"
 adb logcat -c
 adb install -r app/build/outputs/apk/release/app-release.apk
-shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
+shot() {
+  adb exec-out screencap -p > "$OUT/$1.png"
+  # Every picture must show the app, otherwise the test would press keys somewhere else and still pass.
+  adb shell dumpsys window | grep mCurrentFocus | grep -q net.wi7.chaosglotze || { echo "$1: the app is not in front"; exit 1; }
+}
 key() { for k in "$@"; do adb shell input keyevent "$k"; sleep 0.6; done; }
 playing() { adb shell dumpsys media.audio_flinger 2>/dev/null | grep -c "Standby: no" || true; }
 
