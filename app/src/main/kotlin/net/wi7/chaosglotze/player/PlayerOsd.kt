@@ -100,15 +100,15 @@ fun PlayerShade(modifier: Modifier = Modifier) {
     Box(
         modifier.background(
             Brush.verticalGradient(
-                0f to Color.Black.copy(alpha = 0.75f), 0.3f to Color.Transparent, 0.48f to Color.Black.copy(alpha = 0.3f),
-                0.72f to Color.Black.copy(alpha = 0.85f), 1f to Color.Black,
+                0f to Color.Black.copy(alpha = 0.85f), 0.24f to Color.Transparent, 0.36f to Color.Transparent,
+                0.55f to Color.Black.copy(alpha = 0.74f), 0.72f to Color.Black.copy(alpha = 0.9f), 1f to Color.Black,
             ),
         ),
     )
 }
 
 @Composable
-fun PlayerOsd(model: OsdModel, onPlayPause: () -> Unit, onBarFocus: (Boolean) -> Unit, playPauseFocus: FocusRequester, modifier: Modifier = Modifier) {
+fun PlayerOsd(model: OsdModel, onPlayPause: () -> Unit, onBarFocus: (Boolean) -> Unit, playPauseFocus: FocusRequester, modifier: Modifier = Modifier, barFocus: FocusRequester = remember { FocusRequester() }) {
     Box(modifier.fillMaxSize()) {
         TopRow(model, Modifier.align(Alignment.TopCenter))
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 40.dp, end = 40.dp, bottom = 30.dp)) {
@@ -117,7 +117,7 @@ fun PlayerOsd(model: OsdModel, onPlayPause: () -> Unit, onBarFocus: (Boolean) ->
                 Text(model.title, style = TextStyle(fontFamily = Display, fontWeight = FontWeight.Bold, fontSize = 26.sp), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(model.subLine, style = TextStyle(fontFamily = Body, fontSize = 12.sp), color = OsdMuted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 3.dp, bottom = 14.dp))
             }
-            ProgressBar(model, onPlayPause, onBarFocus)
+            ProgressBar(model, onPlayPause, onBarFocus, barFocus)
             Times(model)
             Buttons(model, onPlayPause, playPauseFocus)
         }
@@ -141,11 +141,12 @@ private fun TopRow(model: OsdModel, modifier: Modifier) {
 
 /** Timeline strip (if the talk has one) and progress bar; the preview or time label floats above both. */
 @Composable
-private fun ProgressBar(model: OsdModel, onPlayPause: () -> Unit, onBarFocus: (Boolean) -> Unit) {
+private fun ProgressBar(model: OsdModel, onPlayPause: () -> Unit, onBarFocus: (Boolean) -> Unit, focus: FocusRequester) {
     var focused by remember { mutableStateOf(false) }
     val fraction = (model.positionSeconds.toFloat() / model.durationSeconds.coerceAtLeast(1)).coerceIn(0f, 1f)
     Column(
         Modifier.fillMaxWidth()
+            .focusRequester(focus)
             .onFocusChanged { focused = it.isFocused; onBarFocus(it.isFocused) }
             // No default focus indication: the white ring and the bigger knob already show the focus.
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onPlayPause),

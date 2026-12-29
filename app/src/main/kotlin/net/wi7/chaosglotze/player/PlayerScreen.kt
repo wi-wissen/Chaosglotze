@@ -155,6 +155,7 @@ private fun PlayerContent(p: Playable, library: Library, onFailed: () -> Unit, o
     var retries by remember(p) { mutableIntStateOf(0) }
     var retryTick by remember(p) { mutableIntStateOf(0) }
     val playPauseFocus = remember { FocusRequester() }
+    val barFocus = remember { FocusRequester() }
     val accelerator = remember { SeekAccelerator() }
 
     val source = PlayerLogic.pickSource(version, height)
@@ -291,6 +292,8 @@ private fun PlayerContent(p: Playable, library: Library, onFailed: () -> Unit, o
     fun seekKey(direction: Int, down: Boolean, repeat: Boolean) {
         if (!down) { endSeek(); return }
         touch()
+        // So the next tap seeks again instead of moving to a button.
+        if (!barFocused) runCatching { barFocus.requestFocus() }
         if (press != null && press?.direction != direction) endSeek()
         val now = SystemClock.uptimeMillis()
         val s = press
@@ -396,6 +399,8 @@ private fun PlayerContent(p: Playable, library: Library, onFailed: () -> Unit, o
                 PlayerView(ctx).apply {
                     layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                     useController = false
+                    // Otherwise Android 14 shows the video in the wrong size inside Compose.
+                    setEnableComposeSurfaceSyncWorkaround(true)
                     setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING)
                     isFocusable = false
                     isFocusableInTouchMode = false
@@ -409,7 +414,7 @@ private fun PlayerContent(p: Playable, library: Library, onFailed: () -> Unit, o
             },
         )
         PlayerShade(Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha })
-        PlayerOsd(model, ::togglePlay, { barFocused = it }, playPauseFocus, Modifier.graphicsLayer { this.alpha = alpha })
+        PlayerOsd(model, ::togglePlay, { barFocused = it }, playPauseFocus, Modifier.graphicsLayer { this.alpha = alpha }, barFocus)
     }
     val close = { chooser = null; touch() }
     when (chooser) {
