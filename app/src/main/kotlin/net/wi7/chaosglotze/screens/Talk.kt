@@ -44,6 +44,7 @@ import net.wi7.chaosglotze.R
 import net.wi7.chaosglotze.data.Catalog
 import net.wi7.chaosglotze.data.Event
 import net.wi7.chaosglotze.data.LibraryData
+import net.wi7.chaosglotze.data.Markdown
 import net.wi7.chaosglotze.data.Playables
 import net.wi7.chaosglotze.ui.ContentRow
 import net.wi7.chaosglotze.ui.InitialFocusEffect
@@ -51,6 +52,7 @@ import net.wi7.chaosglotze.ui.Item
 import net.wi7.chaosglotze.ui.LocalAppConfig
 import net.wi7.chaosglotze.ui.LocalItemActions
 import net.wi7.chaosglotze.ui.LocalLibrary
+import net.wi7.chaosglotze.ui.MarkdownText
 import net.wi7.chaosglotze.ui.QButton
 import net.wi7.chaosglotze.ui.QColors
 import net.wi7.chaosglotze.ui.QDialog
@@ -59,6 +61,7 @@ import net.wi7.chaosglotze.ui.ScreenColumn
 import net.wi7.chaosglotze.ui.Tile
 import net.wi7.chaosglotze.ui.TopicLabel
 import net.wi7.chaosglotze.ui.duration
+import net.wi7.chaosglotze.ui.flowing
 import net.wi7.chaosglotze.ui.languageName
 import net.wi7.chaosglotze.ui.minutes
 import net.wi7.chaosglotze.ui.rememberLoad
@@ -89,7 +92,8 @@ fun TalkContent(event: Event, siblings: List<Event>) {
     }
     var showText by remember { mutableStateOf(false) }
     val started = library.progress[event.guid]?.takeIf { !it.watched && it.seconds >= LibraryData.MIN_SECONDS }?.seconds
-    val text = remember(event) { talkText(event) }
+    val text = remember(event) { Markdown.parse(talkText(event)) }
+    val short = remember(text) { flowing(text) }
     val item = Item.Talk(event)
     val buttons = listOfNotNull("play", if (started != null) "restart" else null, "bookmark", if (text.isNotEmpty()) "text" else null)
     val sf = rememberScreenFocus("talk:${event.guid}", listOf(buttons, related.map { it.key }))
@@ -105,7 +109,7 @@ fun TalkContent(event: Event, siblings: List<Event>) {
                 ) {
                     TalkFacts(event)
                     if (text.isNotEmpty()) {
-                        Text(text.replace(Regex("\\s+"), " "), style = QType.body, color = Color(0xFFC9D1D8), overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 570.dp).weight(1f, fill = false))
+                        Text(short, style = QType.body, color = Color(0xFFC9D1D8), overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 570.dp).weight(1f, fill = false))
                     }
                     Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         QButton(
@@ -148,12 +152,12 @@ private fun TalkFacts(event: Event) {
 
 /** Subtitle and description without the licence footer every talk carries. */
 internal fun talkText(event: Event): String =
-    listOfNotNull(event.subtitle, event.description?.substringBefore("Licensed to the public under")?.replace(Regex("<[^>]+>"), ""))
+    listOfNotNull(event.subtitle, event.description?.substringBefore("Licensed to the public under"))
         .map { it.trim() }.filter { it.isNotEmpty() }.distinct().joinToString("\n\n")
 
 /** Long text; up and down scroll it. */
 @Composable
-private fun TextDialog(title: String, text: String, onDismiss: () -> Unit) {
+private fun TextDialog(title: String, text: List<Markdown.Line>, onDismiss: () -> Unit) {
     val focus = remember { FocusRequester() }
     val scroll = rememberScrollState()
     val scope = rememberCoroutineScope()
@@ -167,6 +171,6 @@ private fun TextDialog(title: String, text: String, onDismiss: () -> Unit) {
                     step != 0f
                 }
                 .focusRequester(focus).focusable().verticalScroll(scroll),
-        ) { Text(text, style = QType.body, color = Color(0xFFC9D1D8)) }
+        ) { MarkdownText(text) }
     }
 }

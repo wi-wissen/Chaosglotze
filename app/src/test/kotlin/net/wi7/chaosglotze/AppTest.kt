@@ -160,6 +160,18 @@ abstract class AppTest(private val locale: String) {
         open(Page.Top(Tab.SETTINGS)); snap("settings")
     }
 
+    /** Descriptions with Markdown and stray line separators. */
+    protected fun descriptions() {
+        start()
+        for ((name, guid) in listOf("car" to Fixtures.CAR_REPAIR, "lists" to Fixtures.WITH_LISTS)) {
+            open(Page.OfTalk(Fixtures.event(guid))); snap("text_${name}_short")
+            press(Key.DirectionRight, Key.DirectionRight.keyCode, Key.DirectionCenter.keyCode)
+            if (name == "lists") press(Key.DirectionDown, Key.DirectionDown.keyCode, Key.DirectionDown.keyCode)
+            snap("text_$name")
+            press(Key.DirectionCenter); back()
+        }
+    }
+
     /** Months after the congress. */
     protected fun quiet() {
         now = Instant.parse("2027-05-12T18:30:00Z")
@@ -272,6 +284,7 @@ private const val TV = "w960dp-h540dp-land-television-xhdpi"
 class GermanAppTest : AppTest("de") {
     @Test fun allPages() = pages()
     @Test fun quietDay() = quiet()
+    @Test fun talkDescriptions() = descriptions()
     @Test fun remoteControl() = remote()
     @Test fun conferenceFilter() = filter()
     @Test fun playerControls() = osd()

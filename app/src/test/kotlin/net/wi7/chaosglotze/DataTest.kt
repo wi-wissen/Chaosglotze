@@ -15,6 +15,7 @@ import net.wi7.chaosglotze.data.Event
 import net.wi7.chaosglotze.data.Frames
 import net.wi7.chaosglotze.data.Library
 import net.wi7.chaosglotze.data.LogoAnalysis
+import net.wi7.chaosglotze.data.Markdown
 import net.wi7.chaosglotze.data.MediaApi
 import net.wi7.chaosglotze.data.Playables
 import net.wi7.chaosglotze.data.Topic
@@ -202,5 +203,33 @@ class LogoAnalysisTest {
         assertEquals(1f, look.scale)
         assertEquals(white, look.background)
         assertNull(LogoAnalysis.analyse(IntArray(100), 10, 10))
+    }
+}
+
+class MarkdownTest {
+    private fun html(s: String) = Markdown.parse(s).joinToString("|") { l ->
+        (if (l.heading) "#" else "") + (l.marker?.plus(" ") ?: "") + l.spans.joinToString("") { "${if (it.bold) "B" else ""}${if (it.italic) "I" else ""}${if (it.code) "C" else ""}${if (it.link) "L" else ""}${if (it.strike) "S" else ""}{${it.text}}" }
+    }
+
+    @Test
+    fun formatting() {
+        assertEquals("{a }B{b}{ c }I{d}{ }C{e_f_g}{ }L{h}", html("a **b** c _d_ `e_f_g` [h](https://x.org/a_(b))"))
+        assertEquals("B{a }BL{b}", html("**a [b](http://x)**"))
+        assertEquals("I{a }BI{b}I{ c}{ }S{d wir*}", html("*a **b** c* ~~d wir*~~"))
+        assertEquals("#{Titel}|{Text}|• {eins}|2. {zwei}", html("## Titel\n\nText\n- eins\n2. zwei"))
+        assertEquals("#{Titel}|{Text}", html("Titel\n-----\nText"))
+        assertEquals("{a}|{b & c}", html("<p>a</p>b &amp; c"))
+    }
+
+    @Test
+    fun plainTextStaysAsItIs() {
+        for (s in listOf("Hacker*innen und Maker*innen", "für >40.000,-€ und < 3", "2 * 3 * 4", "https://x.org/_a_b_", "snake_case_name", "C# [Kairi]", "✨ 😇 👩‍💻")) assertEquals("{$s}", html(s))
+        assertEquals("{Hacker*innen}", html("Hacker\\*innen"))
+    }
+
+    @Test
+    fun noEmptyBoxes() {
+        assertEquals("{geht…}|{Der}", html("geht… \u2028\nDer"))
+        assertEquals("{ab}", html("a\u00ADb\uFEFF"))
     }
 }

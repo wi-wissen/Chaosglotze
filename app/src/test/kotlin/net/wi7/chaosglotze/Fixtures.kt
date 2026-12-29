@@ -30,6 +30,9 @@ object Fixtures {
     const val FAKE_SCIENCE = "0cc6d2e2-4782-5ad3-8062-2b77660091fd"
     const val HEARTBREAK = "958d3055-3929-56b8-b71c-25b3a64f1902"
 
+    const val CAR_REPAIR = "8554cfc9-36ff-5659-a40c-dc3f1afb27e0"
+    const val WITH_LISTS = "105b2ec6-8d54-5ae4-9946-0566146d189f"
+
     fun imageFile(address: String): File {
         val url = address.substringBefore('?')
         val hash = MessageDigest.getInstance("SHA-1").digest(url.toByteArray()).take(8).joinToString("") { "%02x".format(it) }

@@ -1,0 +1,30 @@
+{
+ "guid": "8554cfc9-36ff-5659-a40c-dc3f1afb27e0",
+ "title": "Dein Auto - Dein Recht auf Reparatur (…und Privatsphäre)",
+ "description": "**Jedes Auto** sollte sein wie der Aiways U5, jetzt, nachdem wir den **zerforscht** haben - **Datenschutzkonform, Open Source** und sein **eigenes Diagnosegerät** mit ausführlicher **Reparaturanleitung** und **Ersatzteildatenbank** und **3D Modell**\n\nStell dir vor du nimmst einen Kredit auf, kaufst dir ein Elektroauto für >40.000,-€ und nach drei Jahren und 55.000km geht die Servolenkung nicht mehr oder die HV-Batterie schaltet nicht mehr ein. Ok, klarer Fall von Gewährleistung - Vertragswerkstatt - lange Gesichter - Hersteller pleite, keine Teile, keine Tools mehr. Ok, freie Werkstatt, keine Ahnung was die Errorcodes bedeuten, experimentell gebrauchtes Teil rein, nix geht. Das muss angelernt und kalibriert werden aber niemand weiss wie. Genau das ist Menschen mit dem Aiways U5 passiert. Das Auto steht da, fährt nicht, mechanisch und elektrisch alles einwandfrei aber der Error P52887399 ??? verhindert halt, dass es an geht…  \nDer chinesische Hersteller Aiways stürmt 2020 aggressiv und mit Kampfpreisen den europäischen Markt, tolles Auto, viele Features, 18.000 mal verkauft in Europa aber nach vier Jahren is das Geld alle, Aiways verschwindet sowohl in China als auch in Europa. Kein Konkurs, nicht insolvent, einfach nicht mehr da… Büro in München leer, auf Mails antwortet niemand mehr, Vorladungen nicht zustellbar, die Werkstätten wissen auch von nix, mussten  die Tools zurückgeben seit dem keinen Kontakt mehr. Ersatzteile gibts auch nicht mehr, nur noch gebraucht zu irren Preisen. Was tun? Insolvente chinesische Firma in China verklagen…? Klappt bestimmt! \nKatastrophe für die einen, perfekt für uns. Günstig zu haben sind diese Fahrzeuge seitdem, telefonieren nicht mehr nach Hause, Server offline, und vor allem is es gesetzlich erlaubt das eigene Gerät zu erforschen, wenn der Hersteller seinen Verpflichtungen nicht mehr nachkommt um die Funktionsweise zu erhalten und Kompatibilität herzustellen. Und ausserdem gilt das recht auf Reparatur… leider nicht für Autos, sollte es aber.  \nDein Auto gehört dir wenn du es gekauft und bezahlt hast. Jedes Schräubchen, jeder Transistor, die Scheinwerfer, der Motor und ja, auch die Software und vor allem die Daten. Leider sehen das die Hersteller anders. So werden die Werkstatt-Diagnosetools so kryptografische vernagelt und nur temporär vom Server geholt, dass nicht mal die Vertragswerkstatt diese Informationen hat. Die stecken das Gerät an den Diagnoseport und das magische Geheimwissen wird häppchenweise und nur für diesen Fall freigegeben und wehe du bist keine Vertragswerkstatt oder gar die Besitzerin des Autos, dann darfst du natürlich auf keinen Fall wissen was die Zahlen bedeuten die da aus dem Diagnoseport kommen und schon gar nicht kann man dir erlauben ein Ersatzteil anzulernen oder einen Sensor zu kallibrieren.  \nWenn es aber nun all das nicht mehr gibt hilft nur noch Selbsthilfe. Wir haben ein solches Fahrzeug gekauft und zerlegt, CANBus Messages mitgeschnitten, diverse Steuergeräte als Ersatzteile gekauft und auf dem Tisch zusammengesteckt, drei Linux-Computer gefunden im Auto, die alle drei komplett ungeschützt waren und das Internet nach Informationen durchsucht… und gefunden. Das Auto fährt wieder und das  Ergebnis ist ein weitgehend verstandenes Auto, eine vollständige Liste der Fehlercodes und ihrer Bedeutung, Diagnosetools die direkt auf der Headunit des Fahrzeuges laufen und eine digitale Reparaturanleitung mit allen Diagnose- und Reparaturschritten und den Pinbelegungen aller relevanten Stecker sowie ein 3D Modell des Fahrzeuges damit man die auch findet. Dazu gibt’s ne kontinuierlich wachsende Datenbank an Bezugsquellen für Ersatzteile und eine grosse Community, die sich jetzt gegenseitig hilft, Teile tauscht und gemeinsam die Software weiterentwickelt und Server selbst betreibt… Ende zu Ende verschlüsselt und Datensparsam.  \nVon dieser unfassbar spannenden Reise möchte ich euch erzählen, von Zufällen und Dummheiten, peinlichen Momenten und einer Community die inzwischen mehrerer tausend Aiways U5 Besitzer:innen umfasst.  \nJedes Auto sollte sein wie der U5. Jedes Auto? Nein, jedes Gerät mit Elektronik drin sollte sein wie der U5, sein eigener Schaltplan, sein eigener Sourcecode und seine eigene Reparaturanleitung mit Ersatzteilkatalog und Bezugsquellen.\n\nLicensed to the public under http://creativecommons.org/licenses/by/4.0",
+ "original_language": "deu",
+ "persons": [
+  "Steini"
+ ],
+ "view_count": 579,
+ "date": "2026-12-29T14:45:00.000+01:00",
+ "release_date": "2026-12-29T00:00:00.000+01:00",
+ "tags": [
+  "Q8ZRPT",
+  "2026",
+  "40c3",
+  "Hardware",
+  "access",
+  "40c3-deu",
+  "40c3-eng",
+  "40c3-fra",
+  "Day 3"
+ ],
+ "duration": 2377,
+ "thumb_url": "https://static.media.ccc.de/media/congress/2026/3918-8554cfc9-36ff-5659-a40c-dc3f1afb27e0.jpg",
+ "poster_url": "https://static.media.ccc.de/media/congress/2026/3918-8554cfc9-36ff-5659-a40c-dc3f1afb27e0_preview.jpg",
+ "timeline_url": "https://static.media.ccc.de/media/congress/2026/3918-8554cfc9-36ff-5659-a40c-dc3f1afb27e0.timeline.jpg",
+ "thumbnails_url": "https://static.media.ccc.de/media/congress/2026/3918-8554cfc9-36ff-5659-a40c-dc3f1afb27e0.thumbnails.vtt",
+ "conference_title": "40C3: Model Citizens",
+ "conference_url": "https://api.media.ccc.de/public/conferences/40c3"
+}
