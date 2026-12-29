@@ -1,0 +1,105 @@
+--------- beginning of main
+12-29 21:09:14.197  5511  5511 I wi7.chaosglotze: Using CollectorTypeCC GC.
+12-29 21:09:14.215  5511  5511 W wi7.chaosglotze: Unexpected CPU variant for x86: x86.
+12-29 21:09:14.215  5511  5511 W wi7.chaosglotze: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 21:09:14.233  5511  5511 E wi7.chaosglotze: Not starting debugger since process cannot load the jdwp agent.
+12-29 21:09:14.280  5511  5511 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10123; state: ENABLED
+12-29 21:09:14.280  5511  5511 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10123; state: ENABLED
+12-29 21:09:14.343  5511  5511 D nativeloader: Configuring clns-6 for other apk /data/app/~~vMnz6VL2A3phi0JqX7Evow==/net.wi7.chaosglotze-O7OlwGYOYNxxVXZ--6fD5g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~vMnz6VL2A3phi0JqX7Evow==/net.wi7.chaosglotze-O7OlwGYOYNxxVXZ--6fD5g==/lib/x86:/data/app/~~vMnz6VL2A3phi0JqX7Evow==/net.wi7.chaosglotze-O7OlwGYOYNxxVXZ--6fD5g==/base.apk!/lib/x86, permitted_path=/data:/mnt/expand:/data/user/0/net.wi7.chaosglotze
+12-29 21:09:14.394  5511  5511 V GraphicsEnvironment: Currently set values for:
+12-29 21:09:14.394  5511  5511 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-29 21:09:14.394  5511  5511 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-29 21:09:14.397  5511  5511 V GraphicsEnvironment: ANGLE GameManagerService for net.wi7.chaosglotze: false
+12-29 21:09:14.397  5511  5511 V GraphicsEnvironment: net.wi7.chaosglotze is not listed in per-application setting
+12-29 21:09:14.397  5511  5511 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-29 21:09:14.491  5511  5511 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10123; state: DISABLED
+12-29 21:09:14.492  5511  5511 W OpenGLRenderer: Unknown dataspace 0
+12-29 21:09:14.499  5511  5527 D TrafficStats: tagSocket(70) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:14.568  5511  5511 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-29 21:09:14.568  5511  5511 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-29 21:09:14.575  5511  5534 D TrafficStats: tagSocket(72) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:14.580  5511  5537 D libEGL  : loaded /vendor/lib/egl/libEGL_emulation.so
+12-29 21:09:14.586  5511  5537 D libEGL  : loaded /vendor/lib/egl/libGLESv1_CM_emulation.so
+12-29 21:09:14.587  5511  5537 D libEGL  : loaded /vendor/lib/egl/libGLESv2_emulation.so
+12-29 21:09:14.947  5511  5529 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 21:09:15.076  5511  5529 I Gralloc4: mapper 4.x is not supported
+12-29 21:09:15.739  5511  5511 I Choreographer: Skipped 73 frames!  The application may be doing too much work on its main thread.
+12-29 21:09:15.746  5511  5522 I OpenGLRenderer: Davey! duration=1259ms; Flags=1, FrameTimelineVsyncId=23182, IntendedVsync=195118124217, Vsync=195168124215, InputEventId=0, HandleInputStart=195172411755, AnimationStart=195172412475, PerformTraversalsStart=195172431547, DrawStart=195821935522, FrameDeadline=195134790883, FrameInterval=195172404031, FrameStartTime=16666666, SyncQueued=195864121932, SyncStart=195871784016, IssueDrawCommandsStart=195872880661, SwapBuffers=196266589038, FrameCompleted=196384960708, DequeueBufferDuration=6667, QueueBufferDuration=4622782, GpuCompleted=196384889831, SwapBuffersCompleted=196384960708, DisplayPresentTime=0, CommandSubmissionCompleted=196266589038, 
+12-29 21:09:15.832  5511  5557 D TrafficStats: tagSocket(101) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:15.833  5511  5560 D TrafficStats: tagSocket(98) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:15.848  5511  5561 D TrafficStats: tagSocket(97) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:15.849  5511  5522 I OpenGLRenderer: Davey! duration=1324ms; Flags=0, FrameTimelineVsyncId=23214, IntendedVsync=195184801978, Vsync=196401468450, InputEventId=0, HandleInputStart=196416271550, AnimationStart=196416272282, PerformTraversalsStart=196418194497, DrawStart=196418305429, FrameDeadline=196418124165, FrameInterval=196407832084, FrameStartTime=16666664, SyncQueued=196422070531, SyncStart=196424111291, IssueDrawCommandsStart=196427552840, SwapBuffers=196444428550, FrameCompleted=196510918776, DequeueBufferDuration=7104, QueueBufferDuration=18926572, GpuCompleted=196510918776, SwapBuffersCompleted=196482969771, DisplayPresentTime=0, CommandSubmissionCompleted=196444428550, 
+12-29 21:09:15.849  5511  5559 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:15.885  5511  5558 D TrafficStats: tagSocket(100) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:18.337  5511  5557 D TrafficStats: tagSocket(97) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:18.966  5511  5585 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-29 21:09:19.088  5511  5560 D TrafficStats: tagSocket(139) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:19.089  5511  5559 D TrafficStats: tagSocket(142) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:19.091  5511  5557 D TrafficStats: tagSocket(141) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:19.094  5511  5561 D TrafficStats: tagSocket(143) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:19.098  5511  5558 D TrafficStats: tagSocket(144) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:19.297  5511  5529 D EGL_emulation: app_time_stats: avg=596.87ms min=27.16ms max=3065.54ms count=6
+12-29 21:09:19.861  5511  5596 D ProfileInstaller: Skipping profile installation for net.wi7.chaosglotze
+12-29 21:09:21.055  5511  5529 D EGL_emulation: app_time_stats: avg=246.31ms min=29.84ms max=1151.14ms count=7
+12-29 21:09:22.060  5511  5529 D EGL_emulation: app_time_stats: avg=57.25ms min=32.37ms max=144.87ms count=16
+12-29 21:09:23.900  5511  5529 D EGL_emulation: app_time_stats: avg=1839.91ms min=1839.91ms max=1839.91ms count=1
+12-29 21:09:25.156  5511  5529 D EGL_emulation: app_time_stats: avg=135.23ms min=37.18ms max=642.40ms count=9
+12-29 21:09:26.197  5511  5529 D EGL_emulation: app_time_stats: avg=125.22ms min=11.02ms max=591.37ms count=8
+12-29 21:09:32.703  5511  5529 D EGL_emulation: app_time_stats: avg=2167.35ms min=27.40ms max=6441.55ms count=3
+12-29 21:09:32.808  5511  5597 D TrafficStats: tagSocket(115) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:32.811  5511  5557 D TrafficStats: tagSocket(157) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:32.813  5511  5561 D TrafficStats: tagSocket(118) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:32.814  5511  5559 D TrafficStats: tagSocket(150) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:32.815  5511  5558 D TrafficStats: tagSocket(156) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:33.758  5511  5529 D EGL_emulation: app_time_stats: avg=88.89ms min=11.53ms max=572.07ms count=11
+12-29 21:09:39.843  5511  5529 D EGL_emulation: app_time_stats: avg=191.11ms min=13.12ms max=5147.11ms count=31
+12-29 21:09:40.047  5511  5517 I wi7.chaosglotze: Background concurrent copying GC freed 222520(8347KB) AllocSpace objects, 28(560KB) LOS objects, 49% free, 8081KB/15MB, paused 80us,12us total 268.113ms
+12-29 21:09:40.845  5511  5529 D EGL_emulation: app_time_stats: avg=49.35ms min=28.28ms max=221.33ms count=18
+12-29 21:09:46.938  5511  5511 I ExoPlayerImpl: Init c0bc6ca [AndroidXMedia3/1.8.0] [emulator_x86_arm, AOSP TV on x86, Google, 34]
+12-29 21:09:46.963  5511  5529 D EGL_emulation: app_time_stats: avg=1219.14ms min=29.88ms max=5934.59ms count=5
+12-29 21:09:46.985  5511  5511 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10123; state: ENABLED
+12-29 21:09:46.989  5511  5511 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10123; state: ENABLED
+12-29 21:09:47.000  5511  5511 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-29 21:09:47.000  5511  5511 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-29 21:09:47.171  5511  5675 D TrafficStats: tagSocket(171) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:47.991  5511  5529 D EGL_emulation: app_time_stats: avg=50.11ms min=8.24ms max=310.57ms count=18
+12-29 21:09:48.149  5511  5675 D TrafficStats: tagSocket(102) with statsTag=0xffffffff, statsUid=-1
+12-29 21:09:49.002  5511  5529 D EGL_emulation: app_time_stats: avg=17.93ms min=5.66ms max=35.05ms count=43
+12-29 21:09:50.017  5511  5529 D EGL_emulation: app_time_stats: avg=19.73ms min=7.78ms max=28.02ms count=43
+12-29 21:09:51.020  5511  5529 D EGL_emulation: app_time_stats: avg=19.41ms min=6.32ms max=31.15ms count=42
+12-29 21:09:52.023  5511  5529 D EGL_emulation: app_time_stats: avg=23.37ms min=6.46ms max=59.39ms count=35
+12-29 21:09:53.028  5511  5529 D EGL_emulation: app_time_stats: avg=20.42ms min=6.02ms max=35.21ms count=39
+12-29 21:09:54.049  5511  5529 D EGL_emulation: app_time_stats: avg=20.55ms min=7.08ms max=31.33ms count=40
+12-29 21:09:55.065  5511  5529 D EGL_emulation: app_time_stats: avg=21.51ms min=8.74ms max=34.63ms count=39
+12-29 21:09:56.081  5511  5529 D EGL_emulation: app_time_stats: avg=22.69ms min=9.65ms max=31.93ms count=38
+12-29 21:09:57.089  5511  5529 D EGL_emulation: app_time_stats: avg=22.16ms min=11.44ms max=40.18ms count=38
+12-29 21:09:58.105  5511  5529 D EGL_emulation: app_time_stats: avg=19.90ms min=6.10ms max=31.17ms count=39
+12-29 21:09:59.115  5511  5529 D EGL_emulation: app_time_stats: avg=20.90ms min=5.53ms max=30.64ms count=40
+12-29 21:10:00.126  5511  5529 D EGL_emulation: app_time_stats: avg=21.81ms min=9.26ms max=45.05ms count=38
+12-29 21:10:01.158  5511  5529 D EGL_emulation: app_time_stats: avg=20.83ms min=8.63ms max=33.02ms count=39
+12-29 21:10:02.181  5511  5529 D EGL_emulation: app_time_stats: avg=21.67ms min=8.56ms max=34.62ms count=39
+12-29 21:10:03.217  5511  5529 D EGL_emulation: app_time_stats: avg=22.49ms min=6.70ms max=37.66ms count=39
+12-29 21:10:04.219  5511  5529 D EGL_emulation: app_time_stats: avg=18.52ms min=5.04ms max=31.74ms count=40
+12-29 21:10:05.222  5511  5529 D EGL_emulation: app_time_stats: avg=20.50ms min=7.18ms max=33.98ms count=38
+12-29 21:10:05.857  5511  5517 I wi7.chaosglotze: Background young concurrent copying GC freed 76827(3087KB) AllocSpace objects, 6(3064KB) LOS objects, 23% free, 12MB/15MB, paused 19.981ms,19us total 62.129ms
+12-29 21:10:06.241  5511  5529 D EGL_emulation: app_time_stats: avg=21.52ms min=4.32ms max=42.00ms count=39
+12-29 21:10:07.243  5511  5529 D EGL_emulation: app_time_stats: avg=20.42ms min=8.37ms max=29.28ms count=39
+12-29 21:10:08.246  5511  5529 D EGL_emulation: app_time_stats: avg=21.83ms min=4.22ms max=46.88ms count=36
+12-29 21:10:09.264  5511  5529 D EGL_emulation: app_time_stats: avg=23.06ms min=5.08ms max=67.15ms count=35
+12-29 21:10:10.273  5511  5529 D EGL_emulation: app_time_stats: avg=22.14ms min=5.16ms max=63.91ms count=38
+12-29 21:10:11.290  5511  5529 D EGL_emulation: app_time_stats: avg=17.75ms min=5.16ms max=32.25ms count=43
+12-29 21:10:12.294  5511  5529 D EGL_emulation: app_time_stats: avg=17.25ms min=3.48ms max=33.61ms count=44
+12-29 21:10:13.300  5511  5529 D EGL_emulation: app_time_stats: avg=16.93ms min=5.93ms max=39.58ms count=44
+12-29 21:10:14.309  5511  5529 D EGL_emulation: app_time_stats: avg=20.52ms min=5.64ms max=52.11ms count=38
+12-29 21:10:15.041  5511  5517 I wi7.chaosglotze: Background concurrent copying GC freed 52069(2611KB) AllocSpace objects, 22(3464KB) LOS objects, 49% free, 11MB/22MB, paused 70us,19us total 100.129ms
+12-29 21:10:15.333  5511  5529 D EGL_emulation: app_time_stats: avg=17.97ms min=3.29ms max=49.73ms count=42
+12-29 21:10:16.354  5511  5529 D EGL_emulation: app_time_stats: avg=16.54ms min=6.22ms max=34.52ms count=44
+12-29 21:10:17.363  5511  5529 D EGL_emulation: app_time_stats: avg=16.94ms min=3.66ms max=35.35ms count=45
+12-29 21:10:18.375  5511  5529 D EGL_emulation: app_time_stats: avg=20.93ms min=3.67ms max=64.43ms count=37
+12-29 21:10:19.407  5511  5529 D EGL_emulation: app_time_stats: avg=20.62ms min=4.93ms max=34.71ms count=40
+12-29 21:10:20.422  5511  5529 D EGL_emulation: app_time_stats: avg=21.12ms min=5.98ms max=33.61ms count=40
+12-29 21:10:21.429  5511  5529 D EGL_emulation: app_time_stats: avg=19.63ms min=2.72ms max=29.38ms count=39
+12-29 21:10:22.432  5511  5529 D EGL_emulation: app_time_stats: avg=21.34ms min=7.51ms max=32.68ms count=39
+12-29 21:10:24.449  5511  5529 D EGL_emulation: app_time_stats: avg=83.23ms min=3.38ms max=1298.26ms count=23
+12-29 21:10:25.677  5511  5511 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-29 21:10:25.677  5511  5511 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.

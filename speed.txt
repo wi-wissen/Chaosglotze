@@ -1,0 +1,10 @@
+last home down             frames   13  median    4.2 ms  90%   23.9 ms  longest   73.8 ms  over 16 ms: 4
+last home right            frames   29  median    3.2 ms  90%   16.9 ms  longest   31.2 ms  over 16 ms: 3
+last home right again      frames   42  median    1.1 ms  90%   14.0 ms  longest   26.9 ms  over 16 ms: 3
+last conferences first     frames   32  median    4.3 ms  90%   17.4 ms  longest   36.4 ms  over 16 ms: 4
+last conferences right     frames   28  median    1.1 ms  90%    5.7 ms  longest    7.2 ms  over 16 ms: 0
+new home down              frames   14  median    4.3 ms  90%   13.8 ms  longest   29.5 ms  over 16 ms: 1
+new home right             frames   38  median    1.1 ms  90%    9.2 ms  longest   22.6 ms  over 16 ms: 1
+new home right again       frames   26  median    1.0 ms  90%    5.9 ms  longest   10.5 ms  over 16 ms: 0
+new conferences first      frames   36  median    1.9 ms  90%   13.3 ms  longest   23.4 ms  over 16 ms: 2
+new conferences right      frames   20  median    2.2 ms  90%   10.9 ms  longest   11.2 ms  over 16 ms: 0
