@@ -35,6 +35,8 @@ private val ready = ConcurrentHashMap<Pair<String, LogoStyle?>, Logo>()
 
 /** Finished logos survive a restart; SVGs in particular take a TV a noticeable moment. */
 private const val KEEP_MS = 30L * 24 * 60 * 60 * 1000
+
+/** Only for the calculation; downloads may run side by side. */
 private val twoAtATime = Semaphore(2)
 
 @Composable
@@ -43,7 +45,7 @@ fun rememberLogo(conference: Conference): Logo? {
     val url = style?.url ?: conference.logoUrl ?: return null
     val context = LocalContext.current
     val logo by produceState(ready[url to style], url, style) {
-        if (value == null) value = twoAtATime.withPermit { withContext(Dispatchers.Default) { load(context, url, style) } }?.also { ready[url to style] = it }
+        if (value == null) value = withContext(Dispatchers.Default) { load(context, url, style) }?.also { ready[url to style] = it }
     }
     return logo
 }
@@ -53,7 +55,7 @@ private suspend fun load(context: Context, url: String, style: LogoStyle?): Logo
     read(file)?.let { return it }
     val request = ImageRequest.Builder(context).data(url).size(480, 270).precision(Precision.INEXACT).allowHardware(false).build()
     val image = (SingletonImageLoader.get(context).execute(request) as? SuccessResult)?.image ?: return null
-    return logoOf(image.toBitmap(), style)?.also { runCatching { write(file, it) } }
+    return twoAtATime.withPermit { logoOf(image.toBitmap(), style) }?.also { runCatching { write(file, it) } }
 }
 
 /** First line: background and scale, then the picture as PNG. */
