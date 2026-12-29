@@ -18,9 +18,10 @@ sleep 15; shot 01_home
 key DPAD_CENTER; sleep 15; shot 02_first_tile
 key DPAD_DOWN; sleep 1; shot 03_first_tile_controls
 key BACK BACK; sleep 2; shot 04_back
-key DPAD_DOWN DPAD_CENTER; sleep 20; shot 04_relive
-key DPAD_DOWN; shot 04_relive_controls
-key BACK BACK; sleep 2; shot 04_relive_back
+key DPAD_DOWN DPAD_CENTER; sleep 20; shot 04_second_row
+key DPAD_DOWN; shot 04_second_row_controls
+# What the second row holds (ReLive or a talk) depends on the time of the year, so start over instead of going back.
+adb shell am force-stop net.wi7.chaosglotze; adb shell am start -W -n net.wi7.chaosglotze/.MainActivity; sleep 8
 # Rail -> conferences -> newest congress -> first talk -> play
 key BACK DPAD_DOWN DPAD_DOWN DPAD_CENTER; sleep 6; shot 05_conferences
 key DPAD_CENTER; sleep 6; shot 06_congress
