@@ -1,13 +1,13 @@
 {
-  "version": 1,
+  "version": 2,
   "logos": {
     "40c3": { "background": "#171a21", "scale": 0.66 },
     "39c3": { "background": "#eef2f4", "scale": 0.7 },
-    "38c3": { "background": "#eef2f4", "scale": 0.94 },
+    "38c3": { "background": "#0f000a", "scale": 0.94 },
     "37c3": { "background": "#000000", "scale": 1 },
     "36c3": { "background": "#171a21", "scale": 0.7 },
     "35c3": { "background": "#171a21", "scale": 0.86 },
-    "34c3": { "background": "#171a21", "scale": 0.84 },
+    "34c3": { "background": "#171a21", "scale": 0.72 },
     "33c3": { "background": "#ffffff", "scale": 1 }
   },
   "rooms": [
