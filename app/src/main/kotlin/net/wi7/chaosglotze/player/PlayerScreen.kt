@@ -53,6 +53,7 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
 import androidx.media3.ui.PlayerView
 import androidx.tv.material3.Text
 import coil3.SingletonImageLoader
@@ -161,7 +162,9 @@ private fun PlayerContent(p: Playable, library: Library, onFailed: () -> Unit, o
     val source = PlayerLogic.pickSource(version, height)
     var loaded by remember(p) { mutableStateOf(source) }
     val player = remember(p) {
-        ExoPlayer.Builder(context).setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
+        // TVs usually have enough bandwidth: start in full quality, the player still steps down when it has to.
+        val bandwidth = DefaultBandwidthMeter.Builder(context).setInitialBitrateEstimate(12_000_000).build()
+        ExoPlayer.Builder(context).setBandwidthMeter(bandwidth).setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
             .setHandleAudioBecomingNoisy(true).build().apply {
                 if (p.live) setMediaItem(mediaItem(p, source)) else setMediaItem(mediaItem(p, source), p.startSeconds * 1000)
                 playWhenReady = true
