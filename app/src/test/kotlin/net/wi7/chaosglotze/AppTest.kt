@@ -158,6 +158,8 @@ abstract class AppTest(private val locale: String) {
         assertTrue(rule.onAllNodes(hasText("Security Nightmares", substring = true, ignoreCase = true)).fetchSemanticsNodes().isNotEmpty())
         open(Page.Top(Tab.BOOKMARKS)); snap("bookmarks")
         open(Page.Top(Tab.SETTINGS)); snap("settings")
+        press(Key.DirectionUp, Key.DirectionCenter.keyCode, Key.DirectionDown.keyCode, Key.DirectionCenter.keyCode, Key.DirectionDown.keyCode, Key.DirectionCenter.keyCode); snap("settings_audio")
+        assertEquals(listOf("deu", "eng"), container.library.data.value.audioLanguages)
     }
 
     /** Descriptions with Markdown and stray line separators. */

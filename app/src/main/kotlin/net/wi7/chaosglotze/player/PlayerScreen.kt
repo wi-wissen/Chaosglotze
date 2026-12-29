@@ -134,13 +134,16 @@ private fun mediaItem(p: Playable, source: Source): MediaItem = MediaItem.Builde
 
 private enum class Chooser { AUDIO, SUBTITLES, QUALITY, SPEED }
 
-private class Option(val title: String, val selected: Boolean, val onClick: () -> Unit)
+private class Option(val title: String, val selected: Boolean, val badge: String? = null, val onClick: () -> Unit)
 
 @Composable
 private fun PlayerContent(p: Playable, library: Library, onFailed: () -> Unit, onExit: () -> Unit) {
     val context = LocalContext.current
     val saved = LocalLibrary.current
-    var version by remember(p) { mutableStateOf(p.versions.first()) }
+    // The settings decide how a video starts; a choice in the player only counts for this video.
+    val start = remember(p) { Playables.start(p, saved.audioLanguages) }
+    var version by remember(p) { mutableStateOf(start.first) }
+    var audioLanguage by remember(p) { mutableStateOf(start.second) }
     var height by remember(p) { mutableStateOf<Int?>(null) }
     var speed by remember(p) { mutableStateOf(1f) }
     var tracks by remember(p) { mutableStateOf(Tracks.EMPTY) }
@@ -237,10 +240,9 @@ private fun PlayerContent(p: Playable, library: Library, onFailed: () -> Unit, o
         if (p.live) player.setMediaItem(mediaItem(p, source)) else player.setMediaItem(mediaItem(p, source), player.currentPosition)
         player.prepare()
     }
-    // Wanted languages apply to every video; the original language is the fallback.
-    LaunchedEffect(saved.audioLanguage, saved.subtitleLanguage, player) {
+    LaunchedEffect(audioLanguage, saved.subtitleLanguage, player) {
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
-            .setPreferredAudioLanguages(*listOfNotNull(saved.audioLanguage, p.event?.originalLanguage).toTypedArray())
+            .setPreferredAudioLanguages(*listOfNotNull(audioLanguage, p.event?.let(Playables::originalLanguage)).distinct().toTypedArray())
             .setPreferredTextLanguage(saved.subtitleLanguage)
             .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, saved.subtitleLanguage == null)
             .build()
@@ -317,14 +319,17 @@ private fun PlayerContent(p: Playable, library: Library, onFailed: () -> Unit, o
     // ---- Choices
     val audioTracks = tracks.groups.filter { it.type == C.TRACK_TYPE_AUDIO && it.isSupported }
     val multiAudio = audioTracks.size > 1 && audioTracks.map { it.getTrackFormat(0).language }.distinct().size > 1
+    val original = p.event?.let(Playables::originalLanguage)?.let(Util::normalizeLanguageCode)
+    val ov = stringResource(R.string.original_version)
+    fun badge(language: String?) = if (original != null && language?.let(Util::normalizeLanguageCode) == original) ov else null
     val audioOptions = buildList {
         if (multiAudio) audioTracks.forEach { g ->
             val language = g.getTrackFormat(0).language
-            add(Option(language?.let(::languageName) ?: g.getTrackFormat(0).label ?: "?", g.isSelected) { library.setAudioLanguage(language) })
+            add(Option(language?.let(::languageName) ?: g.getTrackFormat(0).label ?: "?", g.isSelected, badge(language)) { audioLanguage = language })
         }
         p.versions.forEach { v ->
             if (v == version && multiAudio) return@forEach
-            add(Option(versionName(v), v == version && !multiAudio) { version = v })
+            add(Option(versionName(v), v == version && !multiAudio, if (v.kind == Version.Kind.TALK) badge(v.label) else null) { version = v })
         }
     }
     val heights = if (version.sources.size > 1) version.sources.mapNotNull { it.height } else videoHeights(tracks)
@@ -437,7 +442,7 @@ private fun ChoiceDialog(title: String, options: List<Option>, onClose: () -> Un
     val start = options.indexOfFirst { it.selected }.coerceAtLeast(0)
     QDialog(title, null, onClose, initialFocus = focus) {
         options.forEachIndexed { i, o ->
-            MenuRow(o.title, { onClose(); if (!o.selected) o.onClick() }, if (i == start) Modifier.focusRequester(focus) else Modifier, if (o.selected) R.drawable.ic_check else null)
+            MenuRow(o.title, { onClose(); if (!o.selected) o.onClick() }, if (i == start) Modifier.focusRequester(focus) else Modifier, if (o.selected) R.drawable.ic_check else null, badge = o.badge)
         }
     }
 }

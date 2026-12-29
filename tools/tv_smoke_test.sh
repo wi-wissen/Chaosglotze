@@ -30,6 +30,7 @@ key DPAD_CENTER; sleep 20; shot 08_talk_playing
 key DPAD_RIGHT DPAD_RIGHT; shot 09_seek
 sleep 2; adb shell input keyevent --longpress DPAD_RIGHT; shot 09_seek_long
 sleep 8; key DPAD_CENTER; shot 10_paused
+key DPAD_DOWN DPAD_RIGHT DPAD_RIGHT DPAD_CENTER; sleep 1; shot 11_audio
 echo "audio outputs running: $(playing)"
 # Only the lines about this app; the pictures end up in a public branch.
 adb logcat -d --pid="$(adb shell pidof net.wi7.chaosglotze)" > "$OUT/logcat.txt"

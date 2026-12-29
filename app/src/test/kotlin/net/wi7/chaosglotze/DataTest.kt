@@ -18,6 +18,7 @@ import net.wi7.chaosglotze.data.LogoAnalysis
 import net.wi7.chaosglotze.data.Markdown
 import net.wi7.chaosglotze.data.MediaApi
 import net.wi7.chaosglotze.data.Playables
+import net.wi7.chaosglotze.data.Recording
 import net.wi7.chaosglotze.data.Topic
 import net.wi7.chaosglotze.data.Version
 import net.wi7.chaosglotze.player.PlayerLogic
@@ -155,7 +156,7 @@ class LibraryTest {
     fun survivesARestartAndABrokenFile() {
         val lib = Library(file)
         lib.toggleBookmark(talk)
-        lib.setAudioLanguage("eng")
+        lib.setAudioLanguages(listOf("eng"))
         settle { file.exists() && "eng" in file.readText() }
         val again = Library(file).data.value
         assertTrue(again.isBookmarked("a"))
@@ -206,7 +207,54 @@ class LogoAnalysisTest {
     }
 }
 
+class LanguageTest {
+    private fun file(language: String) = Recording(mimeType = "video/mp4", url = "https://x/$language.mp4", language = language, folder = "h264-hd")
+    private fun start(original: String, files: List<String>, vararg wanted: String) =
+        Playables.start(Playables.ofEvent(Event("a", "A", originalLanguage = original, recordings = files.map(::file)), "", 0), wanted.toList()).let { it.first.label to it.second }
+
+    @Test
+    fun originalUnlessTheUserDoesNotUnderstandIt() {
+        val all = listOf("deu-eng-fra", "deu", "eng", "fra")
+        assertEquals("deu-eng-fra" to "deu", start("deu", all))
+        assertEquals("deu-eng-fra" to "deu", start("deu", all, "eng", "deu"))
+        assertEquals("deu-eng-fra" to "eng", start("deu", all, "eng"))
+        assertEquals("deu-eng-fra" to "fra", start("deu", all, "spa", "fra", "eng"))
+        assertEquals("deu-eng-fra" to "deu", start("deu", all, "spa"))
+    }
+
+    @Test
+    fun separateFilesPerLanguage() {
+        assertEquals("deu" to "deu", start("deu", listOf("eng", "deu")))
+        assertEquals("eng" to "eng", start("deu", listOf("eng", "deu"), "eng"))
+    }
+}
+
 class MarkdownTest {
+    /** Descriptions are written by strangers: nothing may crash, hang or grow without limit. */
+    @Test
+    fun hostileText() {
+        val parts = listOf("*", "**", "_", "__", "~~", "`", "[", "](", "[a](", "[a](b", "(", "((", "![", "<", "<a", "<https://", "&", "&amp;", "\\", "# ", "#", " ", "\t", "- ", "> ",
+            "**a", "*a**", "a*", "[a](b)", "~~a**", "*a**b**", "https://", "\n", "-\n", "\u202E", "\u0301", "\uD83D", "\u0000", "1. ")
+        val bad = parts.map { it.repeat(200_000 / it.length) } + parts.map { "x" + it.repeat(3_900 / it.length) + "y\n" + it.repeat(3_900 / it.length) + "\n" } +
+            listOf("[a](" + "b".repeat(100_000) + ")", "# " + " ".repeat(100_000) + "x", "**~~*".repeat(3000) + "*~~**".repeat(3000))
+        val random = kotlin.random.Random(1)
+        val mixed = List(3000) { List(random.nextInt(1, 60)) { if (random.nextInt(3) == 0) "wort " else parts.random(random) }.joinToString("") }
+        for (s in bad + mixed) {
+            val from = System.nanoTime()
+            val lines = Markdown.format(s)
+            val ms = (System.nanoTime() - from) / 1_000_000
+            assertTrue(ms < 1500, "$ms ms for ${s.take(20)}")
+            assertTrue(lines.size <= Markdown.MAX_LINES && lines.sumOf { it.text.length } <= Markdown.MAX_LENGTH + 1, s.take(20))
+            assertTrue(lines.none { l -> l.text.any { it == '\u202E' || it == '\u0000' } })
+        }
+    }
+
+    @Test
+    fun nothingOfHtmlIsLeft() {
+        assertEquals("{alert(1)}L{klick}", html("<script>alert(1)</script><img src=x onerror=y>[klick](javascript:alert(1))"))
+        assertEquals("#{C#}|#{Titel}", html("# C#\n## Titel ##"))
+    }
+
     private fun html(s: String) = Markdown.parse(s).joinToString("|") { l ->
         (if (l.heading) "#" else "") + (l.marker?.plus(" ") ?: "") + l.spans.joinToString("") { "${if (it.bold) "B" else ""}${if (it.italic) "I" else ""}${if (it.code) "C" else ""}${if (it.link) "L" else ""}${if (it.strike) "S" else ""}{${it.text}}" }
     }

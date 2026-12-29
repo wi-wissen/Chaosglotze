@@ -2,6 +2,7 @@ package net.wi7.chaosglotze.ui
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -71,6 +72,8 @@ fun MenuRow(
     @DrawableRes icon: Int? = null,
     description: String? = null,
     toggle: Boolean? = null,
+    /** Short mark behind the title, e.g. "OV" for the original version. */
+    badge: String? = null,
 ) {
     FocusBox(modifier = modifier.fillMaxWidth().padding(vertical = 1.dp), onClick = onClick) { focused ->
         val fg = if (focused) QColors.Background else QColors.Foreground
@@ -82,7 +85,12 @@ fun MenuRow(
         ) {
             if (icon != null) QIcon(icon, fg, size = 15.dp)
             Column(Modifier.weight(1f)) {
-                Text(title, style = QType.menuItem, color = fg, maxLines = 2)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, style = QType.menuItem, color = fg, maxLines = 2)
+                    if (badge != null) {
+                        Text(badge, style = QType.badge, color = fg, modifier = Modifier.border(1.dp, fg.copy(alpha = 0.6f), RoundedCornerShape(3.dp)).padding(horizontal = 4.dp, vertical = 1.dp))
+                    }
+                }
                 if (description != null) {
                     Text(description, style = QType.menuSmall, color = if (focused) Color(0xFF3B4650) else QColors.Muted, maxLines = 2)
                 }

@@ -25,6 +25,24 @@ data class Playable(
 )
 
 object Playables {
+    /** Languages offered in the settings: the ones media.ccc.de has translations or talks in. */
+    val LANGUAGES = listOf("deu", "eng", "fra", "spa", "por", "ita")
+
+    fun originalLanguage(event: Event): String? = event.originalLanguage?.substringBefore('-')?.takeIf { it.isNotBlank() }
+
+    /** The original when the user wants no particular language or understands it, otherwise the first wanted one there is. */
+    fun audioLanguage(original: String?, available: Collection<String>, wanted: List<String>): String? =
+        if (original in wanted) original else wanted.firstOrNull { it in available } ?: original
+
+    /** The language to start [p] in and the file that has it. The original of a stream is unknown, so streams start as they are. */
+    fun start(p: Playable, wanted: List<String>): Pair<Version, String?> {
+        val first = p.versions.first()
+        val event = p.event ?: return first to null
+        val talks = p.versions.filter { it.kind == Version.Kind.TALK }
+        val language = audioLanguage(originalLanguage(event), talks.flatMap { it.label.split('-') }, wanted)
+        return (talks.firstOrNull { language in it.label.split('-') } ?: first) to language
+    }
+
     private const val HLS = "application/x-mpegURL"
 
     /** Lower is better: MP4 (H.264) plays on every TV, WebM on most, AV1 only on newer ones. */

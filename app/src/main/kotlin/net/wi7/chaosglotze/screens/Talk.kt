@@ -18,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -38,7 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import java.text.NumberFormat
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import net.wi7.chaosglotze.LocalContainer
 import net.wi7.chaosglotze.R
 import net.wi7.chaosglotze.data.Catalog
@@ -92,7 +95,8 @@ fun TalkContent(event: Event, siblings: List<Event>) {
     }
     var showText by remember { mutableStateOf(false) }
     val started = library.progress[event.guid]?.takeIf { !it.watched && it.seconds >= LibraryData.MIN_SECONDS }?.seconds
-    val text = remember(event) { Markdown.parse(talkText(event)) }
+    // Descriptions are untrusted text of any length, so they never block the page.
+    val text by produceState(emptyList<Markdown.Line>(), event) { value = withContext(Dispatchers.Default) { Markdown.parse(talkText(event)) } }
     val short = remember(text) { flowing(text) }
     val item = Item.Talk(event)
     val buttons = listOfNotNull("play", if (started != null) "restart" else null, "bookmark", if (text.isNotEmpty()) "text" else null)
@@ -145,9 +149,12 @@ private fun TalkFacts(event: Event) {
     Text(event.title, style = QType.heroTitle.copy(fontSize = 31.sp, lineHeight = 34.sp), color = QColors.Foreground, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 640.dp))
     Facts(event.speakers, listOf(minutes(event.seconds), stringResource(R.string.views, NumberFormat.getIntegerInstance().format(event.viewCount))))
     val languages = remember(event) {
-        (Playables.versions(event).flatMap { it.label.split('-') } + listOfNotNull(event.originalLanguage)).filter { it.isNotBlank() }.distinct()
+        val original = Playables.originalLanguage(event)
+        val all = (listOfNotNull(original) + Playables.versions(event).flatMap { it.label.split('-') }).filter { it.isNotBlank() }.distinct()
+        all.map { it to (it == original && all.size > 1) }
     }
-    if (languages.isNotEmpty()) Facts("", listOf(stringResource(R.string.languages, languageName(languages.joinToString("-")))))
+    val ov = stringResource(R.string.original_version)
+    if (languages.isNotEmpty()) Facts("", listOf(stringResource(R.string.languages, languages.joinToString(", ") { (code, original) -> languageName(code) + if (original) " $ov" else "" })))
 }
 
 /** Subtitle and description without the licence footer every talk carries. */

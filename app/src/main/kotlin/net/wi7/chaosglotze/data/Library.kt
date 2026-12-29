@@ -21,8 +21,9 @@ data class LibraryData(
     val bookmarks: List<Event> = emptyList(),
     /** Where ReLive recordings were left, by player key. They have no released event yet, so they get no tile. */
     val positions: Map<String, Long> = emptyMap(),
-    /** Last chosen audio and subtitle language (null = original / off); applies to every following video. */
-    val audioLanguage: String? = null,
+    /** Languages the user wants to listen to, most wanted first. Empty: always the original. See [Playables.audioLanguage]. */
+    val audioLanguages: List<String> = emptyList(),
+    /** Last chosen subtitles (null = off); applies to every following video. */
     val subtitleLanguage: String? = null,
 ) {
     fun isWatched(guid: String) = progress[guid]?.watched == true
@@ -73,7 +74,7 @@ class Library(private val file: File, private val clock: () -> Long = System::cu
         else it.copy(bookmarks = listOf(event.slim()) + it.bookmarks)
     }
 
-    fun setAudioLanguage(language: String?) = change { it.copy(audioLanguage = language) }
+    fun setAudioLanguages(languages: List<String>) = change { it.copy(audioLanguages = languages) }
     fun setSubtitleLanguage(language: String?) = change { it.copy(subtitleLanguage = language) }
 
     private fun change(f: (LibraryData) -> LibraryData) {

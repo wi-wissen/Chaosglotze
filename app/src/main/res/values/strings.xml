@@ -96,6 +96,11 @@
     <string name="player_version_audio">Audio only</string>
     <string name="player_step_seconds">%1$d s</string>
     <string name="player_step_minutes">%1$d min</string>
+    <string name="original_version">OV</string>
+    <string name="settings_audio">Audio: %1$s</string>
+    <string name="settings_audio_title">Audio language of talks</string>
+    <string name="settings_audio_original">Always the original</string>
+    <string name="settings_audio_hint">Choose the languages you understand. If a talk was given in one of them, you hear the original, otherwise a translation into the first one available. Live streams always start in the original.</string>
     <string name="settings_version">Version %1$s</string>
     <string name="settings_update_check">Check for updates</string>
     <string name="settings_update_install">Install version %1$s</string>
